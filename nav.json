@@ -1,0 +1,252 @@
+{
+  "chapters": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "pages": [
+        {
+          "id": "introduction",
+          "title": "Introduction"
+        },
+        {
+          "id": "ui-structure",
+          "title": "UI Structure"
+        },
+        {
+          "id": "panels-layout",
+          "title": "Panels, Docking & Layout"
+        },
+        {
+          "id": "themes",
+          "title": "Themes & Display"
+        },
+        {
+          "id": "keyboard-shortcuts",
+          "title": "Keyboard Shortcuts"
+        }
+      ]
+    },
+    {
+      "id": "loading-structures",
+      "title": "Loading, Building & Modifying Structures",
+      "pages": [
+        {
+          "id": "file-formats",
+          "title": "File Formats"
+        },
+        {
+          "id": "online-databases",
+          "title": "Online Databases"
+        },
+        {
+          "id": "CLI_OS",
+          "title": "Command-Line Interface and OS integration"
+        },
+        {
+          "id": "cell-supercell",
+          "title": "Cell, Supercells & Lattice Transforms"
+        },
+        {
+          "id": "add-atoms-structures",
+          "title": "Add Atoms & Structures"
+        }
+      ]
+    },
+    {
+      "id": "visual",
+      "title": "Visual",
+      "pages": [
+        {
+          "id": "camera-navigation",
+          "title": "Camera & Navigation"
+        },
+        {
+          "id": "rendering-quality",
+          "title": "Rendering & Display Quality"
+        }
+      ]
+    },
+    {
+      "id": "colors-colormaps",
+      "title": "Colors & Colormaps",
+      "pages": [
+        {
+          "id": "atom-bond-styling",
+          "title": "Colors, Bonds & Atom Styling"
+        },
+        {
+          "id": "custom-defaults",
+          "title": "Custom Default Colors, Radii & Bond Lengths"
+        },
+        {
+          "id": "colormaps",
+          "title": "Colormaps & Color Bars"
+        }
+      ]
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors (Spins/Forces)",
+      "pages": [
+        {
+          "id": "force-vectors",
+          "title": "Force Vectors"
+        },
+        {
+          "id": "spin-vectors",
+          "title": "Spin Vectors"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "Fields & Isosurfaces",
+      "pages": [
+        {
+          "id": "charge-density",
+          "title": "Charge Density"
+        },
+        {
+          "id": "electron-localization",
+          "title": "Electron Localisation (ELF)"
+        }
+      ]
+    },
+    {
+      "id": "planes",
+      "title": "Crystallographic Planes",
+      "pages": [
+        {
+          "id": "cut-planes",
+          "title": "Cut Planes"
+        },
+        {
+          "id": "crystal-planes",
+          "title": "Miller-Index Planes & Field Cross-Sections"
+        }
+      ]
+    },
+    {
+      "id": "symmetry",
+      "title": "Symmetry Analysis",
+      "pages": [
+        {
+          "id": "symmetry-refinement",
+          "title": "Symmetry Refinement"
+        },
+        {
+          "id": "wyckoff-mode",
+          "title": "Wyckoff Mode"
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "pages": [
+        {
+          "id": "bond-histograms",
+          "title": "Bond & Coordination Histograms"
+        },
+        {
+          "id": "polyhedra-analysis",
+          "title": "Polyhedra Analysis"
+        },
+        {
+          "id": "structure-comparison",
+          "title": "Structure Comparison"
+        },
+        {
+          "id": "eos-fitting",
+          "title": "Equation of State Fitting"
+        },
+        {
+          "id": "energy-landscape",
+          "title": "Energy Landscape"
+        }
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Viewer Tools",
+      "pages": [
+        {
+          "id": "atom-selection",
+          "title": "Selecting Atoms"
+        },
+        {
+          "id": "distances-angles",
+          "title": "Distances & Angles"
+        },
+        {
+          "id": "hide-restore-atoms",
+          "title": "Hide & Restore Atoms"
+        }
+      ]
+    },
+    {
+      "id": "polyhedra",
+      "title": "Polyhedra",
+      "pages": [
+        {
+          "id": "coordination-polyhedra",
+          "title": "Coordination Polyhedra"
+        },
+        {
+          "id": "polyhedra-list",
+          "title": "The Polyhedra List"
+        }
+      ]
+    },
+    {
+      "id": "simulations",
+      "title": "Simulations",
+      "pages": [
+        {
+          "id": "mlips",
+          "title": "MLIPs"
+        },
+        {
+          "id": "trajectory-player",
+          "title": "Trajectory Player"
+        },
+        {
+          "id": "relaxation-md",
+          "title": "Relaxation & Molecular Dynamics"
+        },
+        {
+          "id": "live-streaming",
+          "title": "Live MD Streaming"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & Compute",
+      "pages": [
+        {
+          "id": "backend-modes",
+          "title": "Backend Modes"
+        },
+        {
+          "id": "ase-backend",
+          "title": "Connecting an ASE Backend"
+        }
+      ]
+    },
+    {
+      "id": "sharing-export",
+      "title": "Sharing, Export & Storage",
+      "pages": [
+        {
+          "id": "export-share",
+          "title": "Export & Share Links"
+        },
+        {
+          "id": "storage-privacy",
+          "title": "Storage & Privacy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+# Basics: Keyboard Shortcuts
+
+Almost everything in CrysViz can be driven from the keyboard, without ever touching the panels. Shortcuts are organized into four tiers by modifier combo — the more frequently you'd use something, the fewer modifiers it needs. Space isn't a real browser modifier, so it only counts while held down together with another key — it does nothing by itself outside a text field. Ctrl/Cmd are never used as shortcut modifiers, since those combinations are already claimed by the browser or OS on both Windows/Linux and macOS.
+
+The tables below list every shortcut exactly as it appears in the app's own Keyboard Shortcuts help modal (grouped by function, in the app's own order — not alphabetized).
+
+<div class="shortcut-tiers">
+
+<div class="shortcut-tier-card">
+
+### Shift + key
+<span style="color:var(--text-muted); font-size:0.85rem;">Camera alignment, navigation, and this help modal itself.</span>
+
+<table class="shortcut-table">
+<tr class="shortcut-group-row"><td colspan="2">Camera</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> X</kbd></td><td>View X axis</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Y</kbd></td><td>View Y axis</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Z</kbd></td><td>View Z axis</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> A</kbd></td><td>View lattice a</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> B</kbd></td><td>View lattice b</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> C</kbd></td><td>View lattice c</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> R</kbd></td><td>Reset camera view</td></tr>
+<tr class="shortcut-group-row"><td colspan="2">Navigation</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> ↑</kbd></td><td>Next structure</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> ↓</kbd></td><td>Previous structure</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> →</kbd></td><td>Next step</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> ←</kbd></td><td>Previous step</td></tr>
+<tr class="shortcut-group-row"><td colspan="2">Other</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> "+"</kbd></td><td>Add Structure</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> H</kbd></td><td>Show this help</td></tr>
+</table>
+
+</div>
+
+<div class="shortcut-tier-card">
+
+### Space + key
+<span style="color:var(--text-muted); font-size:0.85rem;">The Structure panel's formula box and sub-tabs, plus measuring mode.</span>
+
+<table class="shortcut-table">
+<tr class="shortcut-group-row"><td colspan="2">Structure</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> S</kbd></td><td>Structure: toggle formula box</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> A</kbd></td><td>Structure: Atoms</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> B</kbd></td><td>Structure: Bonds</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> P</kbd></td><td>Structure: Polyhedra</td></tr>
+<tr class="shortcut-group-row"><td colspan="2">Measuring</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> D</kbd></td><td>Distance mode</td></tr>
+<tr><td><kbd>Space <span class="key-sep">+</span> G</kbd></td><td>Angle mode</td></tr>
+</table>
+
+</div>
+
+<div class="shortcut-tier-card">
+
+### Shift+Space + key
+<span style="color:var(--text-muted); font-size:0.85rem;">Feature toggles — flip a checkbox without opening any panel.</span>
+
+<table class="shortcut-table">
+<tr class="shortcut-group-row"><td colspan="2">Toggles</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> A</kbd></td><td>Show Atoms</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> B</kbd></td><td>Show Bonds</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> N</kbd></td><td>Neighbour Bonds</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> F</kbd></td><td>Show Forces</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> S</kbd></td><td>Show Spins</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd></td><td>Show Polyhedra</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> C</kbd></td><td>Complete Polyhedra</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> D</kbd></td><td>Show Volumetric Field</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> L</kbd></td><td>Show Planes</td></tr>
+<tr class="shortcut-group-row"><td colspan="2">Other</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> "+"</kbd></td><td>Add Atoms / Vacuum</td></tr>
+</table>
+
+</div>
+
+<div class="shortcut-tier-card">
+
+### Shift+Alt + key
+<span style="color:var(--text-muted); font-size:0.85rem;">Open a specific panel window directly — the longest combo, for the least frequent action.</span>
+
+<table class="shortcut-table">
+<tr class="shortcut-group-row"><td colspan="2">Windows</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> F</kbd></td><td>Files</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> U</kbd></td><td>Features</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> T</kbd></td><td>Trajectory</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> C</kbd></td><td>Comparison</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> R</kbd></td><td>Forces</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> N</kbd></td><td>Spins</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> D</kbd></td><td>Volumetric Field</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> L</kbd></td><td>Crystal Planes</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> X</kbd></td><td>Cell & Supercell</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> K</kbd></td><td>Symmetry</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> I</kbd></td><td>Visual</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> E</kbd></td><td>EOS Fitting</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> Q</kbd></td><td>Energy Landscape</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> J</kbd></td><td>Custom User Settings</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> G</kbd></td><td>Settings</td></tr>
+</table>
+
+</div>
+
+</div>
+
+## Good to know
+
+- **Every binding is customizable.** Click any shortcut in the in-app help table to rebind it: press the new key combo, or Escape to cancel. A combo that's already used elsewhere is rejected (not silently reassigned) — clear the conflicting shortcut first if you want to reuse its keys.
+- **Physical key position, not layout glyph.** Shortcuts match the physical key (US, German QWERTZ, and Swedish keyboards all land on the same finger position), with two exceptions: <kbd>Y</kbd>/<kbd>Z</kbd> are matched by character (German swaps their physical position), and <kbd>"+"</kbd> matches both the US/UK Equal key and the dedicated German/Nordic + key.
+- Your customized bindings are saved automatically (in your browser's local storage) and are included in the combined settings JSON exported by the [Custom User Settings](#colors-colormaps/custom-defaults) panel, which also has its own **Reset to Defaults** button.
+- On macOS, the help modal shows modifier glyphs (⇧⌥) instead of spelled-out names, matching the platform convention; the tables above use the spelled-out Windows/Linux form.
+- Not everything has a shortcut — a handful of panels (Backend/Atomistic, Download/Share, and Hide/Restore's own toolbar buttons) are mouse/touch only. Individual pages call this out where relevant.
+
+## How to use it
+
+1. Click the **⌨** button next to the theme switch (or press <kbd>Shift <span class="key-sep">+</span> H</kbd>) to open the shortcuts help modal.
+2. Browse the four columns — Shift, Space, Shift+Space, Shift+Alt — grouped by function, matching the tables above.
+3. Click any key combo to rebind it, or the **×** next to it to clear it entirely.
+4. Use **Reset to Defaults** at the bottom to restore every shortcut at once if your customizations get out of hand.
+
+<img src="shortcuts_modal.png" alt="The Keyboard Shortcuts help modal, showing all four modifier-tier columns" width="900">
+
+> **Note:** Shortcuts are suppressed while typing in any text field, dropdown, or textarea, so they never interfere with entering values.
