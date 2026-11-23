@@ -1,30 +1,30 @@
 # Viewer Tools: Hide & Restore Atoms
 
-Sometimes the fastest way to see what you need is to temporarily remove atoms that are in the way — without deleting anything from the structure. The **Hide** and **Restore** buttons, right next to Distance/Angle/Clear in the Measure toolbar, do exactly that.
+Sometimes the fastest way to see a feature of a structure is to remove the atoms in front of it for a while — without deleting anything from the structure. The **Hide** and **Restore** buttons, right next to Distance/Angle/Clear in the Measure toolbar, do exactly that.
 
-- **Hide mode** — click an atom in the 3D view to hide it. Hidden atoms are rendered as translucent, colored "ghosts" at their true position for as long as Hide or Restore mode is active, so you always have visual context for what's missing.
+- **Hide mode** — click an atom in the 3D view to hide it. Hidden atoms are rendered as translucent, coloured "ghosts" at their true position for as long as Hide or Restore mode is active, so the context of what is missing stays visible. A click hides the visible atom under the cursor: an atom at opacity 0, one cut away by a crystal plane, or one inside an opaque polyhedron cannot be hidden by a click (see [Selecting Atoms ▸ What a double-click picks](#measurement/selecting-atoms)).
 - **Restore mode** — click a ghost to bring that atom back.
-- <kbd>Shift</kbd>+drag a rectangle in either mode to hide or restore several atoms at once.
-- **Long-press** (or touch-and-hold) the **Restore** button to open a **Restore All / Cancel** popover — the bulk "start over" path, separate from restoring atoms one at a time.
+- <kbd>Shift</kbd>+drag a rectangle in either mode to hide or restore several atoms at once (a Hide-mode rectangle only affects real atoms, a Restore-mode rectangle only ghosts).
+- **Long-press** (or touch-and-hold) the **Restore** button to switch to Restore mode and open a **Restore All / Cancel** popover — the bulk "start over" path, separate from restoring atoms one at a time.
 
 Hide and Restore are deliberately kept as two separate modes rather than one merged toggle, specifically so that a Restore-mode drag can never accidentally hide a real atom sitting in the same rectangle, and vice versa.
 
-<img src="hide_mode_scene.png" alt="Hide mode active, showing hidden atoms as translucent ghosts in the 3D view" width="700">
+<img src="hide_mode_scene.png" alt="Hide mode active in C₃N₄ with six C atoms hidden: the hidden atoms are drawn as translucent ghosts, and the formula reads C6N16 (22 Atoms)" width="978">
 
 ## Good to know
 
-- Hiding is purely visual — it never changes the underlying structure data, and hidden atoms are still included when you export or share the structure.
-- Hidden state follows the atom through everything else: colors, forces/spins, cut-plane immunity, and trajectory playback all stay in sync.
-- Leaving both Hide and Restore mode (switching to Distance, Angle, or closing the toolbar) hides the ghost rendering again — your hidden atoms stay hidden, they just stop showing as translucent ghosts.
+- Hiding is purely visual — it never changes the underlying structure data, and hidden atoms are still included when the structure is exported or shared.
+- Hidden state follows the atom through everything else: colours, forces/spins, bonds, polyhedra, cut-plane immunity, and trajectory playback all stay in sync. Hidden atoms are also left out of symmetry analysis.
+- Leaving both Hide and Restore mode (switching to Distance, Angle, or turning the mode off) hides the ghost rendering again — the hidden atoms stay hidden, they just stop showing as translucent ghosts.
 
 ## How to use it
 
-1. Open the **Measure** panel and click **Hide**.
+1. Open the **Measure** toolbar and click **Hide** (the crossed-eye icon).
 2. Click an atom (or <kbd>Shift</kbd>+drag a rectangle) to hide it — it turns into a translucent ghost.
 3. Click **Restore** to switch modes, then click a ghost (or <kbd>Shift</kbd>+drag) to bring individual atoms back.
-4. Long-press **Restore** for the **Restore All** popover if you want to bring everything back at once.
+4. Long-press **Restore** for the **Restore All** popover to bring everything back at once.
 
-<img src="restore_all_popover.png" alt="Restore mode with the Restore All / Cancel popover open" width="700">
+<img src="restore_all_popover.png" alt="After a long press on Restore: Restore mode active (the Restore button outlined) and the Restore All / Cancel popover open under it" width="978">
 
 > **Note:** Hide/Restore uses the same click-to-select interaction as Distance/Angle measuring, so switching between them always clears whatever measurement was in progress.
 

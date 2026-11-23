@@ -9,12 +9,24 @@
           "title": "Introduction"
         },
         {
+          "id": "getting-started",
+          "title": "Getting Started"
+        },
+        {
           "id": "ui-structure",
           "title": "UI Structure"
         },
         {
           "id": "panels-layout",
-          "title": "Panels, Docking & Layout"
+          "title": "Windows, Docking & Layout"
+        },
+        {
+          "id": "adding-panels",
+          "title": "Adding Panels & Functionalities"
+        },
+        {
+          "id": "functionality-search",
+          "title": "Functionality Search"
         },
         {
           "id": "themes",
@@ -23,6 +35,14 @@
         {
           "id": "keyboard-shortcuts",
           "title": "Keyboard Shortcuts"
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting & FAQ"
+        },
+        {
+          "id": "about-citing",
+          "title": "About, Licence & Citing"
         }
       ]
     },
@@ -30,6 +50,10 @@
       "id": "loading-structures",
       "title": "Loading, Building & Modifying Structures",
       "pages": [
+        {
+          "id": "files-window",
+          "title": "The Files Window"
+        },
         {
           "id": "file-formats",
           "title": "File Formats"
@@ -40,7 +64,7 @@
         },
         {
           "id": "CLI_OS",
-          "title": "Command-Line Interface and OS integration"
+          "title": "Command Line, Standalone App & Python API"
         },
         {
           "id": "cell-supercell",
@@ -63,24 +87,62 @@
         {
           "id": "rendering-quality",
           "title": "Rendering & Display Quality"
+        },
+        {
+          "id": "display-settings",
+          "title": "Display Settings"
+        },
+        {
+          "id": "focus-regions",
+          "title": "Focus Regions"
+        },
+        {
+          "id": "crystal-planes",
+          "title": "Crystal Planes & Cross-Sections"
         }
       ]
     },
     {
       "id": "colors-colormaps",
-      "title": "Colors & Colormaps",
+      "title": "Colours & Colour Maps",
       "pages": [
         {
           "id": "atom-bond-styling",
-          "title": "Colors, Bonds & Atom Styling"
+          "title": "Colours, Bonds & Atom Styling"
         },
         {
           "id": "custom-defaults",
-          "title": "Custom Default Colors, Radii & Bond Lengths"
+          "title": "Custom Default Colours, Radii & Bond Lengths"
         },
         {
           "id": "colormaps",
-          "title": "Colormaps & Color Bars"
+          "title": "Colour Maps & Colour Bars"
+        }
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Viewer Tools",
+      "pages": [
+        {
+          "id": "distances-angles",
+          "title": "Distances & Angles"
+        },
+        {
+          "id": "selecting-atoms",
+          "title": "Selecting Atoms"
+        },
+        {
+          "id": "selection-inspector",
+          "title": "Selection Inspector"
+        },
+        {
+          "id": "cif-errors",
+          "title": "Errors from CIF Files"
+        },
+        {
+          "id": "hide-restore-atoms",
+          "title": "Hide & Restore Atoms"
         }
       ]
     },
@@ -109,20 +171,10 @@
         {
           "id": "electron-localization",
           "title": "Electron Localisation (ELF)"
-        }
-      ]
-    },
-    {
-      "id": "planes",
-      "title": "Crystallographic Planes",
-      "pages": [
-        {
-          "id": "cut-planes",
-          "title": "Cut Planes"
         },
         {
-          "id": "crystal-planes",
-          "title": "Miller-Index Planes & Field Cross-Sections"
+          "id": "wavefunctions",
+          "title": "Wavefunctions & Derived Fields"
         }
       ]
     },
@@ -137,6 +189,28 @@
         {
           "id": "wyckoff-mode",
           "title": "Wyckoff Mode"
+        },
+        {
+          "id": "asymmetric-unit",
+          "title": "Asymmetric Unit"
+        }
+      ]
+    },
+    {
+      "id": "polyhedra",
+      "title": "Polyhedra",
+      "pages": [
+        {
+          "id": "coordination-polyhedra",
+          "title": "Coordination Polyhedra"
+        },
+        {
+          "id": "polyhedra-list",
+          "title": "The Polyhedra List"
+        },
+        {
+          "id": "colour-polyhedra",
+          "title": "Colour Polyhedra by a Property"
         }
       ]
     },
@@ -154,7 +228,11 @@
         },
         {
           "id": "structure-comparison",
-          "title": "Structure Comparison"
+          "title": "Structure Overlay & Comparison"
+        },
+        {
+          "id": "lattice-analysis",
+          "title": "Lattice Analysis"
         },
         {
           "id": "eos-fitting",
@@ -163,70 +241,34 @@
         {
           "id": "energy-landscape",
           "title": "Energy Landscape"
+        },
+        {
+          "id": "phonons",
+          "title": "Phonons"
         }
       ]
     },
     {
-      "id": "measurement",
-      "title": "Viewer Tools",
+      "id": "trajectories",
+      "title": "Trajectories",
       "pages": [
-        {
-          "id": "atom-selection",
-          "title": "Selecting Atoms"
-        },
-        {
-          "id": "distances-angles",
-          "title": "Distances & Angles"
-        },
-        {
-          "id": "hide-restore-atoms",
-          "title": "Hide & Restore Atoms"
-        }
-      ]
-    },
-    {
-      "id": "polyhedra",
-      "title": "Polyhedra",
-      "pages": [
-        {
-          "id": "coordination-polyhedra",
-          "title": "Coordination Polyhedra"
-        },
-        {
-          "id": "polyhedra-list",
-          "title": "The Polyhedra List"
-        }
-      ]
-    },
-    {
-      "id": "simulations",
-      "title": "Simulations",
-      "pages": [
-        {
-          "id": "mlips",
-          "title": "MLIPs"
-        },
         {
           "id": "trajectory-player",
           "title": "Trajectory Player"
-        },
-        {
-          "id": "relaxation-md",
-          "title": "Relaxation & Molecular Dynamics"
-        },
-        {
-          "id": "live-streaming",
-          "title": "Live MD Streaming"
         }
       ]
     },
     {
       "id": "backend",
-      "title": "Backend & Compute",
+      "title": "Atomistic & Compute",
       "pages": [
         {
           "id": "backend-modes",
-          "title": "Backend Modes"
+          "title": "The Atomistic Window"
+        },
+        {
+          "id": "relaxation-md",
+          "title": "Relaxation & Molecular Dynamics"
         },
         {
           "id": "ase-backend",
@@ -241,6 +283,10 @@
         {
           "id": "export-share",
           "title": "Export & Share Links"
+        },
+        {
+          "id": "widget-mode",
+          "title": "Embedding CrysViz (Widget Mode)"
         },
         {
           "id": "storage-privacy",

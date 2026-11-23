@@ -1,8 +1,8 @@
 # Basics: Keyboard Shortcuts
 
-Almost everything in CrysViz can be driven from the keyboard, without ever touching the panels. Shortcuts are organized into four tiers by modifier combo — the more frequently you'd use something, the fewer modifiers it needs. Space isn't a real browser modifier, so it only counts while held down together with another key — it does nothing by itself outside a text field. Ctrl/Cmd are never used as shortcut modifiers, since those combinations are already claimed by the browser or OS on both Windows/Linux and macOS.
+Almost everything in CrysViz can be driven from the keyboard, without ever touching the windows. Shortcuts are organised into four tiers by modifier combo — the more frequently an action is used, the fewer modifiers it needs. Space isn't a real browser modifier, so it only counts while held down together with another key — it does nothing by itself outside a text field. Ctrl/Cmd are never used as shortcut modifiers, since those combinations are already claimed by the browser or OS on both Windows/Linux and macOS — with one exception: <kbd>Ctrl <span class="key-sep">+</span> F</kbd> (<kbd>⌘ <span class="key-sep">+</span> F</kbd> on a Mac) opens CrysViz's [functionality search](#basics/functionality-search), which finds any window, button or setting; press it again while the search is open for the browser's own find-in-page.
 
-The tables below list every shortcut exactly as it appears in the app's own Keyboard Shortcuts help modal (grouped by function, in the app's own order — not alphabetized).
+The tables below list every shortcut exactly as it appears in the app's own Keyboard Shortcuts help modal (grouped by function, in the app's own order — not alphabetised).
 
 <div class="shortcut-tiers">
 
@@ -35,7 +35,7 @@ The tables below list every shortcut exactly as it appears in the app's own Keyb
 <div class="shortcut-tier-card">
 
 ### Space + key
-<span style="color:var(--text-muted); font-size:0.85rem;">The Structure panel's formula box and sub-tabs, plus measuring mode.</span>
+<span style="color:var(--text-muted); font-size:0.85rem;">The Structure window's formula box and tabs, plus measuring mode.</span>
 
 <table class="shortcut-table">
 <tr class="shortcut-group-row"><td colspan="2">Structure</td></tr>
@@ -53,13 +53,14 @@ The tables below list every shortcut exactly as it appears in the app's own Keyb
 <div class="shortcut-tier-card">
 
 ### Shift+Space + key
-<span style="color:var(--text-muted); font-size:0.85rem;">Feature toggles — flip a checkbox without opening any panel.</span>
+<span style="color:var(--text-muted); font-size:0.85rem;">Feature toggles — flip a switch without opening any window.</span>
 
 <table class="shortcut-table">
 <tr class="shortcut-group-row"><td colspan="2">Toggles</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> A</kbd></td><td>Show Atoms</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> B</kbd></td><td>Show Bonds</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> N</kbd></td><td>Neighbour Bonds</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> R</kbd></td><td>Complete Rings &amp; Fragments</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> F</kbd></td><td>Show Forces</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> S</kbd></td><td>Show Spins</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd></td><td>Show Polyhedra</td></tr>
@@ -67,7 +68,7 @@ The tables below list every shortcut exactly as it appears in the app's own Keyb
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> D</kbd></td><td>Show Volumetric Field</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> L</kbd></td><td>Show Planes</td></tr>
 <tr class="shortcut-group-row"><td colspan="2">Other</td></tr>
-<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> "+"</kbd></td><td>Add Atoms / Vacuum</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> "+"</kbd></td><td>Modify Structure</td></tr>
 </table>
 
 </div>
@@ -75,12 +76,13 @@ The tables below list every shortcut exactly as it appears in the app's own Keyb
 <div class="shortcut-tier-card">
 
 ### Shift+Alt + key
-<span style="color:var(--text-muted); font-size:0.85rem;">Open a specific panel window directly — the longest combo, for the least frequent action.</span>
+<span style="color:var(--text-muted); font-size:0.85rem;">Open a specific window directly — the longest combo, for the least frequent action.</span>
 
 <table class="shortcut-table">
 <tr class="shortcut-group-row"><td colspan="2">Windows</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> F</kbd></td><td>Files</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> U</kbd></td><td>Features</td></tr>
+<tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> A</kbd></td><td>Atomistic</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> T</kbd></td><td>Trajectory</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> C</kbd></td><td>Comparison</td></tr>
 <tr><td><kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> R</kbd></td><td>Forces</td></tr>
@@ -102,18 +104,19 @@ The tables below list every shortcut exactly as it appears in the app's own Keyb
 
 ## Good to know
 
-- **Every binding is customizable.** Click any shortcut in the in-app help table to rebind it: press the new key combo, or Escape to cancel. A combo that's already used elsewhere is rejected (not silently reassigned) — clear the conflicting shortcut first if you want to reuse its keys.
+- **Every binding is customizable.** Click any shortcut in the in-app help table to rebind it: press the new key combo, or Escape to cancel. A combo that's already used elsewhere is rejected with an "Already used" flash (not silently reassigned) — to reuse its keys, first clear the conflicting shortcut with its **×**. Unbound rows show "None".
 - **Physical key position, not layout glyph.** Shortcuts match the physical key (US, German QWERTZ, and Swedish keyboards all land on the same finger position), with two exceptions: <kbd>Y</kbd>/<kbd>Z</kbd> are matched by character (German swaps their physical position), and <kbd>"+"</kbd> matches both the US/UK Equal key and the dedicated German/Nordic + key.
-- Your customized bindings are saved automatically (in your browser's local storage) and are included in the combined settings JSON exported by the [Custom User Settings](#colors-colormaps/custom-defaults) panel, which also has its own **Reset to Defaults** button.
+- A keyboard-triggered action briefly flashes the button or window it acted on, to show what happened.
+- Customised bindings are saved automatically (in the browser's local storage) and are included in the combined settings JSON exported by the [Custom User Settings](#colors-colormaps/custom-defaults) window, which also has its own **Reset to Defaults** button for shortcuts.
 - On macOS, the help modal shows modifier glyphs (⇧⌥) instead of spelled-out names, matching the platform convention; the tables above use the spelled-out Windows/Linux form.
-- Not everything has a shortcut — a handful of panels (Backend/Atomistic, Download/Share, and Hide/Restore's own toolbar buttons) are mouse/touch only. Individual pages call this out where relevant.
+- Not everything has a shortcut — the Bonds, Polyhedra, Focus Regions, Lattice Analysis and Phonons windows and the Selection Inspector, Download / Share / image export, the theme switch, and the Hide/Restore toolbar buttons are mouse/touch only. Individual pages call this out where relevant.
 
 ## How to use it
 
-1. Click the **⌨** button next to the theme switch (or press <kbd>Shift <span class="key-sep">+</span> H</kbd>) to open the shortcuts help modal.
+1. Click the **⌨** button next to the theme switch (or press <kbd>Shift <span class="key-sep">+</span> H</kbd>) to open the **Keyboard Shortcuts** help modal; its **i** button reveals a short explanation of the tiers.
 2. Browse the four columns — Shift, Space, Shift+Space, Shift+Alt — grouped by function, matching the tables above.
 3. Click any key combo to rebind it, or the **×** next to it to clear it entirely.
-4. Use **Reset to Defaults** at the bottom to restore every shortcut at once if your customizations get out of hand.
+4. Use **Reset to Defaults** at the bottom to restore every shortcut at once if the customisations get out of hand.
 
 <img src="shortcuts_modal.png" alt="The Keyboard Shortcuts help modal, showing all four modifier-tier columns" width="900">
 

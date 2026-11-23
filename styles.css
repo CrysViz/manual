@@ -34,28 +34,29 @@
   --scrollbar: #24322c;
 }
 
-/* Neutral grey light theme -- avoid stark/cold white. The page sits on a
-   soft grey canvas with white cards/inputs floating slightly above it,
-   so there's still depth and separation without going warm or stark. */
+/* Light theme: a warm ivory canvas with the CrysViz logo's greens as
+   accents, instead of plain grey-white. Cards and inputs are near-white and
+   float above the canvas; the sidebar is a warm, light olive green so the
+   navigation reads as its own panel. */
 :root[data-theme="light"] {
-  --bg: #f2f3f5;
-  --bg-sidebar: #eaecef;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: rgba(13, 150, 104, 0.07);
-  --bg-active: rgba(13, 150, 104, 0.1);
-  --border: #dadde1;
-  --border-soft: #e6e8eb;
-  --text: #1a1d21;
-  --text-muted: #5b6169;
-  --text-faint: #8b929a;
-  --accent: #1d6004;
-  --accent-strong: #0a7c56;
+  --bg: #f6f3ea;
+  --bg-sidebar: #ece6d8;
+  --bg-elevated: #fffdf8;
+  --bg-card: #fbf9f2;
+  --bg-hover: rgba(52, 122, 46, 0.09);
+  --bg-active: rgba(52, 122, 46, 0.15);
+  --border: #ddd7c5;
+  --border-soft: #e9e3d3;
+  --text: #25221c;
+  --text-muted: #554f46;
+  --text-faint: #8a8375;
+  --accent: #2b7a37;
+  --accent-strong: #1f8a48;
   --accent-contrast: #ffffff;
-  --code-bg: #eceef1;
-  --code-text: #0a7c56;
-  --shadow: 0 8px 30px rgba(20, 22, 26, 0.08);
-  --scrollbar: #d0d4d9;
+  --code-bg: #e9edd5;
+  --code-text: #2a6a2f;
+  --shadow: 0 8px 30px rgba(70, 60, 30, 0.12);
+  --scrollbar: #d5cebb;
 }
 
 * {
@@ -196,6 +197,16 @@ a {
   vertical-align: middle;
 }
 
+/* Manual version, hard-coded until there is a release scheme. */
+.logo-version {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 0.45rem;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
 .search-box {
   position: relative;
   flex-shrink: 0;
@@ -321,7 +332,7 @@ a {
 }
 
 .nav-item.expanded .sub-nav {
-  max-height: 240px;
+  max-height: 60rem;
   margin: 0.15rem 0 0.4rem 1.15rem;
 }
 
@@ -996,4 +1007,79 @@ a {
     padding-left: 3.4rem;
     padding-right: 1.25rem;
   }
+}
+
+/* ==========================================================================
+   Light theme accents (dark theme unchanged)
+   ========================================================================== */
+
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 520px at 75% -120px, rgba(150, 196, 80, 0.20), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* The sidebar: warm sand, a shade deeper than the page, with a thin
+   accent edge. */
+:root[data-theme="light"] .sidebar {
+  background: linear-gradient(180deg, #f0ebdf 0%, #e8e1d1 100%);
+  border-right: 1px solid #dad2bf;
+  box-shadow: inset -3px 0 0 rgba(43, 122, 55, 0.10);
+}
+
+/* Active chapter: a bar on the left instead of a plain tint. */
+:root[data-theme="light"] .nav-button.active {
+  background-color: rgba(255, 253, 245, 0.75);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Top bar: a three-green stripe along its top edge. */
+:root[data-theme="light"] .topbar {
+  background: color-mix(in srgb, #f8f5ec 86%, transparent);
+  border-bottom: 1px solid var(--border);
+  background-image: linear-gradient(90deg, #2b7a37, #6cb04a 55%, #c8de86);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+
+/* Headings: the page title in deep green, section heads with an accent rule. */
+:root[data-theme="light"] #markdown-content h1 {
+  color: #1e4a22;
+}
+:root[data-theme="light"] #markdown-content h2 {
+  color: #234f26;
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent) 0, rgba(108, 176, 74, 0.45) 22%, rgba(108, 176, 74, 0) 70%) 1;
+}
+:root[data-theme="light"] #markdown-content h3 {
+  color: #2e5a2c;
+}
+
+/* Screenshots of the (dark) app sit on a card with a soft warm shadow. */
+:root[data-theme="light"] #markdown-content img {
+  box-shadow: 0 6px 22px rgba(70, 60, 30, 0.16), 0 1px 3px rgba(70, 60, 30, 0.12);
+}
+
+/* Notes and tables pick up the green. */
+:root[data-theme="light"] #markdown-content blockquote {
+  background: #eef2dd;
+  border-left-color: var(--accent);
+}
+:root[data-theme="light"] #markdown-content th {
+  background: #e6ebcf;
+  color: #234f26;
+}
+:root[data-theme="light"] #markdown-content tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+:root[data-theme="light"] .status-pill {
+  background: #2b7a37;
+  color: #ffffff;
+  border-color: #2b7a37;
 }

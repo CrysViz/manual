@@ -1,42 +1,102 @@
 # Polyhedra: Coordination Polyhedra
 
-Turn on **Show Polyhedra** in the Features panel and CrysViz automatically builds coordination polyhedra from your existing bond-length cutoffs — no separate center/cutoff configuration required.
+Turning on **Show Polyhedra** in the Features window makes CrysViz build coordination polyhedra from the existing bond-length cutoffs — no separate centre/cutoff configuration is needed. **Polyhedra Search**, just below that switch, chooses between the full search and a fast one for large cells (see *Fast, Auto and Advanced* below). The **Polyhedra** window in the left dock (available while Show Polyhedra is on) holds the detection settings, the entry points to the [polyhedra analysis windows](#analysis/polyhedra-analysis) and the **Colour** section that colours the polyhedra by a property (see [Colour Polyhedra by a Property](#polyhedra/colour-polyhedra)).
 
 ## How detection works
 
-- For each candidate center atom, CrysViz gathers nearby atoms and picks the actual coordination shell using a Voronoi-based neighbour test, not just "everything inside the cutoff sphere" — this avoids over- or under-counting neighbours in oddly-shaped local environments.
-- A polyhedron needs at least four vertices and a reasonably "solid" shape (not flat or degenerate) to be accepted.
-- CrysViz can also detect **cage**-like clusters that don't have a single central atom — closed shells of bonded atoms (think B₁₂ icosahedral cages) — as a separate shape category from centered polyhedra.
+This section describes the **Advanced** search, the full one. CrysViz finds two kinds of polyhedra: **centred** polyhedra, with an atom at the centre and its neighbours as corners, and **cages**, closed shells of atoms bonded to each other around an empty space.
+
+**Centred polyhedra**
+
+- Every atom drawn in the cell, periodic images included, is a candidate centre (the atoms added by **Complete Polyhedra** are not). Its corners are chosen with a radius-weighted Voronoi test, not just "everything inside the cutoff sphere": a neighbour must share a Voronoi face with the centre that covers at least 10 % of the solid angle of the largest face, so an atom hidden behind a nearer one does not count. A corner must also lie within the bond cutoff of its pair (the same cutoff the bonds use) and pass the chemical filter (see **Use Chemical Filter** below).
+- A polyhedron needs at least four corners that are not all in one plane, a reasonably solid (not flat) shape, and its centre must sit clearly inside it.
+
+**Cages**
+
+Cages are found by the Advanced search only. They are found from the empty space in the structure, not from a list of sizes, so a cage can have any number of corners:
+
+- CrysViz looks for the middle of each empty space: a point farther from the nearest atom than all points around it, and at least 0.7 Å from every atom. The atoms around such a void, those not much farther from it than the nearest one, form a shell.
+- The shell is a cage when every atom of it has at least three bonds to other atoms of the shell, and at least 60 % of all its bonds lie in the shell; the shell is connected and not flat; and the void lies inside it, with every shell atom on its surface. Only bonds between atoms of the framework count: with **Use Chemical Filter** on, a bond between two nonmetals (or metalloids), or between two metals that do not share a more electronegative nonmetal neighbour; a metal–nonmetal bond is a coordination bond, not a cage bond.
+- A cage must be empty. A shell with an atom inside is not a cage but the polyhedron of that atom: in CaB₆ the B₆ octahedra are cages (`B6 cage · CN 6`), while the 24 B atoms around each Ca form the Ca-centred polyhedron `CaB24`.
+- With **Show Periodic Images** on (see [Cell, Supercells & Lattice Transforms](#loading-structures/cell-supercell)), a cage whose centre lies on a face, edge or corner of the cell is drawn at every periodic image of that point, as an atom there would be: with the B₆ octahedron of CaB₆ on the cell origin, all eight corners carry one. With Show Periodic Images off, each cage is drawn once.
+
+**Overlaps.** The candidates are taken largest first (more corners first; for 12 or more corners a cage goes before a centred polyhedron, otherwise a centred polyhedron goes first). A candidate whose centre — the centre atom, or the middle of a cage's void — lies inside a polyhedron already taken is left out as nested. A centre on the surface of another polyhedron does not count as inside, so a polyhedron can have its centre at a corner of its neighbour. A cage also cannot use the centre atom of a polyhedron already taken as one of its corners.
+
+## Fast, Auto and Advanced
+
+The Advanced search costs a fraction of a millisecond per centre atom: nothing for a unit cell, but many seconds for a molecular-dynamics cell of tens of thousands of atoms. The **Polyhedra Search** row of the Features window, right under **Show Polyhedra**, therefore offers a second search and a choice between the two:
+
+- **Advanced** — the full search described above: the Voronoi selection of the corners, the chemical filter, the cage search and the overlap rule.
+- **Fast** — around every atom, the convex hull of its bonded neighbours: the atoms within the bond cutoff of their pair that pass the chemical filter (with **Use Chemical Filter** on, including its test for a cation seen through a shared anion, see *Settings* below). A polyhedron still needs four corners that are not all in one plane, and the overlap rule still applies, but there is no Voronoi selection, no check that the centre sits inside, and no cage search. These are the polyhedra as OVITO and VESTA draw them, and the time they take grows in proportion to the number of atoms.
+- **Auto** (the default) — Fast from 2,000 atoms on, Advanced below (the button's tooltip: *Fast from 2 000 atoms on, Advanced below*; the line under the buttons names the threshold too). The count is that of the cell's own atoms, the number the Files window shows, without periodic images or the atoms that **Complete Polyhedra** adds, so switching images on or off never changes the search.
+
+The grey line under the buttons says which search runs for the selected structure: *auto → advanced (28 atoms; Fast from 2 000)* for C₃N₄, *auto → fast (2 560 atoms; Fast from 2 000)* for an 8 × 8 × 8 SrTiO₃ supercell, or just *fast (2 560 atoms)* when **Fast** is chosen directly (and *advanced (…)* for **Advanced**). Under it sits the **Bond breaking tolerance**, which decides how bonds and polyhedron corners break during playback (see [Trajectory Player](#trajectories/trajectory-player)).
+
+<img src="features_polyhedra_rows.png" alt="The Features window with Show Polyhedra on, Polyhedra Search set to Auto with the line auto → fast (2 560 atoms; Fast from 2 000), the Bond breaking tolerance of 10 % with its help text, and Complete Polyhedra" width="380">
+
+When **Auto** has picked the fast search, a note over the 3D view says so: *Fast polyhedra search (2 560 atoms): bonded neighbours only, no cages — Features ▸ Polyhedra Search*. There is no note when **Fast** was chosen directly. While the fast search runs, the Polyhedra window says *Fast search runs (Features ▸ Polyhedra Search): bonded neighbours only, no cages.* and greys out **Detect Cages (slower)**, which only the Advanced search uses; **Use Chemical Filter** keeps working.
+
+<img src="poly_fast_note.png" alt="The top of the 3D view with the note Fast polyhedra search (2560 atoms): bonded neighbours only, no cages — Features ▸ Polyhedra Search, over an 8 × 8 × 8 SrTiO3 supercell with its octahedra" width="979">
+
+<img src="poly_window_fast.png" alt="The Polyhedra window while the fast search runs: Use Chemical Filter on, Detect Cages (slower) greyed out, and the note Fast search runs (Features ▸ Polyhedra Search): bonded neighbours only, no cages" width="380">
+
+What Fast gives:
+
+- Where the bond cutoffs already pick the right shell, the same polyhedra as Advanced. SrTiO₃ (the unit cell, and 3 × 3 × 3 and 8 × 8 × 8 supercells) gets `SrO12` and `TiO6` from both searches, and with **Use Chemical Filter** off `SrO12Ti8`, `TiO6Sr8` and `OSr4Ti2` from both.
+- No cages, ever. CaB₆ keeps its `CaB24` polyhedra but loses the `B6 cage · CN 6` octahedra. In α-boron the B₁₂ icosahedra are cages (8 `B12 cage · CN 12` in the 12-atom cell with Advanced), and two B atoms are never ligand and centre, so Fast draws no polyhedra at all.
+- Where a long cutoff reaches into the second shell, everything within the cutoff, while Advanced chooses the shell from the geometry. Shortening that cutoff in the [Bonds](#analysis/bond-histograms) window helps, or Advanced on a smaller piece of the structure.
+
+For a 40,000-atom SrTiO₃ cell (20 × 20 × 20) Fast found the polyhedra in 0.45 s and Advanced the same 17,261 polyhedra in 11.5 s (on one thread; for 2,560 atoms 0.05 s against 1.5 s). The choice of search is remembered in this browser; it is not part of share links or `.crysviz` sessions.
 
 ## Settings
 
-The Polyhedra panel has three toggles:
+The Polyhedra window has three toggles:
 
-- **Use Chemical Filter** (on by default) — restricts polyhedron vertices to atoms *more electronegative* than the center. In practice this means only "anion around cation" shells are drawn (a cation won't get a polyhedron built from neighbouring cations).
-- **Detect Cages** (on by default) — enables the extra, slower search for uncentered cage clusters, in addition to centered polyhedra. Turn this off if you only care about classic centered coordination polyhedra and want faster updates.
-- **Use WASM** (on by default) — uses a faster WebAssembly compute path (parallelised across Web Workers for large structures); CrysViz automatically falls back to a pure-JS path if needed.
+- **Use Chemical Filter** (on by default) — keeps only "anion around cation" polyhedra:
+  - a corner must be *more electronegative* than the centre, so a cation never gets a polyhedron of neighbouring cations, and an anion gets no polyhedron of the cations around it;
+  - a candidate corner that is bonded to a more electronegative nonmetal or metalloid (O, N, S, a halide, …) sitting clearly nearer to the centre — less than 0.9 times the candidate's distance — is not a corner either: it is a neighbouring cation seen through a shared anion. In SrTiO₃ this leaves `SrO12` and `TiO6`; the Ti atoms behind the O atoms are not corners of the Sr polyhedron. A partner farther out than the candidate never counts (the C of a carbonyl or of a cyanide ligand stays a corner), nor does a metal partner (the metal corners of an alloy stay).
 
-**Complete Polyhedra**, in the Features panel, fills in extra "completion" atoms at cell boundaries so a polyhedron that straddles the edge of the unit cell still renders as a whole shape instead of being visually clipped.
+  With the filter off, any atom of another element within the cutoffs can be a corner and any element can be a centre: SrTiO₃ then shows `SrO12Ti8`, `TiO6Sr8` and `OSr4Ti2`, and every bond counts as a cage bond.
+- **Detect Cages (slower)** (on by default) — runs the cage search described above, in addition to the centred polyhedra. With it off, only centred polyhedra are built, which is faster. Only the Advanced search has a cage search, so the switch is greyed out while the fast search runs (tooltip: *Applies to the Advanced polyhedra search (Features ▸ Polyhedra Search)*).
+- **Use WASM (faster)** (on by default) — uses a faster WebAssembly compute path (parallelised across Web Workers for large structures); CrysViz automatically falls back to a pure-JS path if needed.
 
-A centered polyhedron takes its face color from its center atom's color by default, so recoloring an atom recolors its polyhedron too; an uncentered cage takes its color from the element of its seed atom.
+The chemical filter and cage settings are kept per structure; Use WASM is global.
+
+**Complete Polyhedra**, in the Features window, adds the atoms that a polyhedron uses as corners but that lie outside the drawn cell, with their bonds, so a polyhedron cut by the cell boundary shows all of its corner atoms. (The polyhedra themselves are built from all periodic neighbours either way.) The **Polyhedra Edge Width** slider in the Visual window's **Sizes** section sets the thickness of polyhedra edges (0 = no edges).
+
+A centred polyhedron takes its face colour from its centre atom's colour by default, so recolouring an atom recolours its polyhedron too; a cage takes the colour of the element of its first corner atom in file order. Categories are named by composition: the centre element followed by the corner elements in alphabetical order for a centred polyhedron (`CuO6`, `SrB12C12`), and the corner composition with the number of corners for a cage (`B6 cage · CN 6`).
+
+## Colour and playback
+
+- The **Colour** section at the bottom of the Polyhedra window colours each polyhedron by its bond-length distortion, bond-angle variance, quadratic elongation, volume, tilt or total rotation, with a colour bar, and draws the polyhedra the property does not apply to in grey — see [Colour Polyhedra by a Property](#polyhedra/colour-polyhedra).
+- During trajectory playback, relaxations and MD runs the polyhedra move with their atoms; the search runs again only at the regular full rebuilds, and a corner breaks off and returns with its bond, by the **Bond breaking tolerance** — see [Trajectory Player](#trajectories/trajectory-player).
+
+## Good to know
+
+- Polyhedra need one definite species per site: for a structure with fractional occupancies a banner offers **Order structure…** (see [Cell, Supercells & Lattice Transforms](#loading-structures/cell-supercell)).
+- Overlay and comparison structures get no polyhedra; a banner says so while polyhedra are on during an overlay.
+- Focus regions fade polyhedra according to their **Polyhedra opacity** rule (see [Focus Regions](#visual/focus-regions)).
 
 ## Shortcuts
 
-- <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd> — toggle **Show Polyhedra** without opening any panel.
+- <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd> — toggle **Show Polyhedra** without opening any window.
 - <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> C</kbd> — toggle **Complete Polyhedra**.
-- <kbd>Space <span class="key-sep">+</span> P</kbd> — jump to the Structure panel's Polyhedra (Poly) tab.
+- <kbd>Space <span class="key-sep">+</span> P</kbd> — jump to the Structure window's Polyhedra (Poly) tab. The Polyhedra dock window itself has no shortcut.
 
 ## How to use it
 
-1. Load a structure and make sure your bond-length cutoffs look right (polyhedra are built from the same cutoffs bonds use).
-2. Enable **Show Polyhedra** in the Features panel (or press <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd>).
-3. Adjust the Chemical Filter / Detect Cages / Use WASM toggles in the Polyhedra panel as needed.
-4. Manage individual polyhedra from the [Polyhedra List](#polyhedra/polyhedra-list) in the Structure panel (<kbd>Space <span class="key-sep">+</span> P</kbd>).
+1. Load a structure and check that the bond-length cutoffs look right (polyhedra are built from the same cutoffs bonds use).
+2. Enable **Show Polyhedra** in the Features window (or press <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd>).
+3. Leave **Polyhedra Search** on **Auto**, or choose **Advanced** for a large structure whose cages matter, or **Fast** for a small one that should be drawn the way a large one is.
+4. Adjust the Chemical Filter / Detect Cages / Use WASM toggles in the Polyhedra window as needed.
+5. Manage individual polyhedra from the [Polyhedra List](#polyhedra/polyhedra-list) in the Structure window (<kbd>Space <span class="key-sep">+</span> P</kbd>), and open the statistics windows from the Polyhedra window's **Histograms** section (see [Polyhedra Analysis](#analysis/polyhedra-analysis)).
 
-<img src="coordination_polyhedra_scene.png" alt="Coordination polyhedra drawn on YBCO" width="720">
+<img src="coordination_polyhedra_scene.png" alt="The SrB3C3 clathrate with Complete Polyhedra on, viewed down the body diagonal: Sr-centred B12C12 cages sharing their hexagonal faces, with the B and C atoms at their corners" width="975">
 
-## Try it — the CuO framework of YBCO
+## Try it — the cages of the SrB₃C₃ clathrate
 
-1. Load YBCO (or any perovskite-like oxide) and press <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd> to switch polyhedra on.
-2. With **Use Chemical Filter** on, only the metal-centred O shells are drawn — the CuO₅ pyramids and CuO chains stand out immediately.
-3. Snap the camera down a lattice vector (<kbd>Shift <span class="key-sep">+</span> B</kbd>) to see how the polyhedra connect into planes and chains, then open the [Polyhedra List](#polyhedra/polyhedra-list) to inspect an individual one.
+Sample file: <a href="samples/SrB3C3_clathrate.vasp" download>SrB3C3_clathrate.vasp</a>.
+
+1. Load the SrB₃C₃ clathrate (Sr₂B₆C₆, 14 atoms; Zhu *et al.*, *Sci. Adv.* **6**, eaay8361 (2020), [doi:10.1126/sciadv.aay8361](https://doi.org/10.1126/sciadv.aay8361)) and press <kbd>Shift <span class="key-sep">+</span> Space <span class="key-sep">+</span> P</kbd> to switch polyhedra on.
+2. Each Sr atom sits at the centre of a 24-corner B₁₂C₁₂ cage (a truncated octahedron), listed as the category `SrB12C12`. Sr is the least electronegative element here, so with **Use Chemical Filter** on all its B and C neighbours are corners. Each B atom is bonded to four C atoms, which are more electronegative than B, so the B atoms get polyhedra of their own, the `BC4` tetrahedra. The B₁₂C₁₂ cages are not listed as uncentred cages: each holds a Sr atom, so it stays that atom's polyhedron. The [Polyhedra List](#polyhedra/polyhedra-list) counts 9 `SrB12C12` and 12 `BC4`.
+3. Turn on **Complete Polyhedra** so that the B and C atoms at the corners of the cages outside the cell are drawn too. Then reset the camera (<kbd>Shift <span class="key-sep">+</span> R</kbd>) to look down the body diagonal (1,1,1) and see how the cages share their square and hexagonal faces. Open the [Polyhedra List](#polyhedra/polyhedra-list) to inspect a single cage.
