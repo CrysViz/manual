@@ -2,7 +2,7 @@
 
 The user interface of `CrysViz` is made of **windows** — each feature lives in its own window with a title bar — arranged around the 3D **structure scene**. Windows can be docked in the left column, floated over the scene, or placed as tabs in the wide side dock on the right (see [Windows, Docking & Layout](#basics/panels-layout)). The screenshot below labels the parts of the default layout with the names used throughout this manual.
 
-<img src="/pages/basics/ui-structure/UI_explanation.png" alt="The CrysViz window with its main parts labelled: left panel with the theme switch, the search field and Add panels, the Files window and the main dock; View and Measure windows, structure scene, Structure window, axes gizmo and side dock" width="1200">
+<img src="UI_explanation.png" alt="The CrysViz window with its main parts labelled: left panel with the theme switch, the search field and Add panels, the Files window and the main dock; View and Measure windows, structure scene, Structure window, axes gizmo and side dock" width="1200">
 
 ## Main components
 

@@ -64,7 +64,7 @@ CrysViz builds on the work of others:
 | [three-wboit](https://github.com/stevinz/three-wboit), [three-depthpeeling-demo](https://github.com/gkjohnson/three-depthpeeling-demo) | Transparency pipelines | MIT |
 | [THREE.js-RayTracing-Renderer](https://github.com/erichlof/THREE.js-RayTracing-Renderer), [THREE.js-PathTracing-Renderer](https://github.com/erichlof/THREE.js-PathTracing-Renderer) | Ray and path tracing | CC0 1.0 |
 | [Moyo](https://github.com/spglib/moyo) | Symmetry analysis | MIT or Apache-2.0 |
-| [httk data-generators](https://github.com/httk/data-generator) | Space-group settings, Wyckoff positions, asymmetric units | CC-BY-4.0 |
+| [httk data-generators](https://github.com/httk/data-generators) | Space-group settings, Wyckoff positions, asymmetric units | CC-BY-4.0 |
 | [NEP_CPU](https://github.com/brucefan1983/NEP_CPU) and the NEP89 weights from [GPUMD](https://github.com/brucefan1983/GPUMD) | In-browser NEP potential | GPL-3.0 |
 | [mlip.cpp](https://github.com/peterspackman/mlip.cpp) and the PET-MAD weights from [Hugging Face](https://huggingface.co/peterspackman/mlip-gguf) | In-browser PET-MAD potential | BSD-3-Clause |
 | [QR Code generator](https://github.com/nayuki/QR-Code-generator) | QR codes in the Share dialog | MIT |

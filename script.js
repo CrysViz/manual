@@ -293,6 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function navigateTo(target) {
     if (!pageMeta[target]) target = 'home';
+    var isFirstLoad = currentTarget === null;
     currentTarget = target;
     loadMarkdown(target).then(function () {
       document.querySelector('.content-wrapper').scrollTop = 0;
@@ -301,9 +302,19 @@ document.addEventListener('DOMContentLoaded', function () {
     setActiveNav(target);
     buildBreadcrumb(target);
     buildPageNav(target);
-    history.replaceState(null, '', '#' + target);
+    if (window.location.hash !== '#' + target) {
+      // The first load corrects the URL in place; later page changes add a Back/Forward entry.
+      history[isFirstLoad ? 'replaceState' : 'pushState'](null, '', '#' + target);
+    }
     closeMobileNav();
   }
+
+  // Back/Forward and edited URLs change only the hash. Hashes that aren't
+  // pages (e.g. a heading anchor) are left to the browser.
+  window.addEventListener('hashchange', function () {
+    var target = window.location.hash.slice(1) || 'home';
+    if (pageMeta[target] && target !== currentTarget) navigateTo(target);
+  });
 
   // --------------------------------------------------------------------
   // Nav click wiring (event delegation -- works no matter how the sidebar
