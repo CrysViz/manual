@@ -3,7 +3,7 @@
   <img src="data/CrysViz_logo_clear_back_black_lettering.png" alt="CrysViz" width="400">
 </picture>
 
-# CrysViz Manual (draft)
+# CrysViz Manual 
 
 User guide and reference for CrysViz, a browser-based tool for visualising and analysing crystal
 structures. The manual describes CrysViz 0.12.
