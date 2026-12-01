@@ -4,7 +4,7 @@
 
 CrysViz is a light-weight, browser-based crystal structure visualisation and analysis tool. It runs entirely on-device — no backend, no upload, no install — and works on nearly any device or browser, phones and tablets included. Written by **[Florian Trybel](https://github.com/ftrybel)**, **[Abhijith S Parackal](https://github.com/Abhivega)**, **[Oscar Bulancea-Lindvall](https://github.com/oscarlindbul)**, **[Henricus R.A. ten Eikelder](https://github.com/RicktenE)**, and **[Rickard Armiento](https://github.com/rartino)** from Linköping University, Sweden, and one of the software packages within the [`Anyterial.se`](https://anyterial.se/) initiative.
 
-Paste a POSCAR/OUTCAR/CIF snippet, drop a file, or grab a structure from an OPTIMADE endpoint, and start exploring. New here? Take the five-minute tour in [Getting Started](#basics/getting-started). The rest of this manual explains everything CrysViz can do, chapter by chapter. If CrysViz helps in research, please [cite it](#basics/about-citing).
+Paste a POSCAR/OUTCAR/CIF snippet, drop a file, or grab a structure from an OPTIMADE endpoint, and start exploring. New here? Take the five-minute tour in [Getting Started](#basics/getting-started). The rest of this manual explains everything CrysViz can do, chapter by chapter. If CrysViz helps in your research, please consider [citing it](#basics/about-citing).
 
 <img src="summary_figure.png" alt="CrysViz at a glance: vector fields (ELF and charge density), force visualisation, polyhedra visualisation and analysis, variable-cell structural relaxation and MD, spin visualisation, the selection and building-block inspector, phone mode, and light and dark mode" width="1002">
 
