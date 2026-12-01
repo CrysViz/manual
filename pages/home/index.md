@@ -79,4 +79,4 @@ Paste a POSCAR/OUTCAR/CIF snippet, drop a file, or grab a structure from an OPTI
 </div>
 
 
-> **Note:** This documentation and `CrysViz` are under constant development. Screenshots may not show the latest version of a GUI element, and some described functionalities may change as CrysViz itself evolves. This edition describes CrysViz **0.11**.
+> **Note:** This documentation and `CrysViz` are under constant development. Screenshots may not show the latest version of a GUI element, and some described functionalities may change as CrysViz itself evolves. This edition describes CrysViz **0.12**.
