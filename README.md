@@ -6,7 +6,7 @@
 # CrysViz Manual (draft)
 
 User guide and reference for CrysViz, a browser-based tool for visualising and analysing crystal
-structures. The manual describes CrysViz 0.11.
+structures. The manual describes CrysViz 0.12.
 
 The manual is published with GitHub Pages. It is a static site with no build step: the pages are
 Markdown files, and the browser renders them with marked.
