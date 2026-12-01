@@ -1,4 +1,4 @@
-<span class="status-pill">Manual for CrysViz 0.11 · Beta</span>
+<span class="status-pill">Manual for CrysViz 0.12 </span>
 
 # CrysViz Documentation
 
