@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="data/CrysViz_logo_clear_back_beta.png">
-  <img src="data/CrysViz_logo_clear_back_black_lettering.png" alt="CrysViz" width="400">
+  <img src="data/CrysViz_logo_clear_back_black_lettering.png" alt="CrysViz" width="200">
 </picture>
 
 # CrysViz Manual 
