@@ -15,12 +15,12 @@
 - Volumetric fields: charge density, ELF, and wavefunctions from a WAVECAR, with isosurfaces, cross-sections on crystal planes, and derived (combined) fields.
 - Symmetry analysis, symmetrisation, symmetry-locked (Wyckoff) editing, and asymmetric-unit display, powered by Moyo WASM.
 - Relaxations and molecular dynamics (NVT/NPT) directly on the device with the NEP89 (up to 15,000 atoms) or PET-MAD (up to 1,000 atoms) machine-learned potentials, with a warning about their accuracy limits.
-- Optional compute server: relaxations, MD, EOS scans and the phonon mode map with ASE calculators on a machine of one's own — MACE-MPA-0 by default, or other models such as Orb, SevenNet, CHGNet, uPET or GFN2-xTB; the runs land as Files rows for the trajectory player, like the in-browser ones.
+- Optional compute server: relaxations, MD, EOS scans and the phonon mode map with any ASE calculator on a machine of one's own, served by `crysviz-mlip-server` — MACE-MPA-0 by default, example servers for PET-MAD/uPET, Orb, SevenNet, CHGNet, UMA, GFN2-xTB and other potentials, or a model of one's own; the runs land as Files rows for the trajectory player, like the in-browser ones.
 - Analysis windows: bond-length, coordination-number, force and polyhedra histograms, polyhedra connectivity and inspection, lattice-parameter analysis of trajectories, and structure overlay/comparison.
-- Equation of state fitting (3rd-order Birch–Murnaghan), computed from a loaded dataset or directly from a potential.
+- Equation of state fitting (Birch–Murnaghan 3rd or 2nd order, or Vinet), from a data file, from loaded structures or computed directly with a potential, with checks of the fit and comparison of phases.
 - Phonon band structures and DOS from phonopy, with mode animation.
 - Symmetry-restricted energy landscapes (*c.f.* https://arxiv.org/abs/2602.02237).
-- Export to POSCAR, CIF (P1 or symmetrised), CASTEP, FHI-aims and Quantum ESPRESSO, publication-quality PNG and editable SVG images, share links (optionally password-protected), an embeddable widget mode, and a Python API.
+- Export to POSCAR, CIF (P1 or symmetrised), CASTEP, FHI-aims and Quantum ESPRESSO, publication-quality PNG and editable SVG images, share links (optionally password-protected), an embeddable widget mode, a Python API, and an MCP server through which AI assistants such as Claude can work in a CrysViz window (see [Command Line, Standalone App & Python API](#loading-structures/CLI_OS)).
 - Almost everything above can be driven from the keyboard — see [Keyboard Shortcuts](#basics/keyboard-shortcuts), or press <kbd>Shift <span class="key-sep">+</span> H</kbd> any time to bring up the full, customisable list.
 
 > **Note:** Loading large trajectories, running MD with machine-learned potentials, and activating ray or path tracing create a high computational load. Depending on the device, `CrysViz` may freeze for a few seconds on execution of some commands. `CrysViz` is under active development and gets more performant step by step, but some advanced features will always require a sufficiently strong processor, GPU, and RAM.

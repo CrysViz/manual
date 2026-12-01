@@ -15,6 +15,8 @@ CrysViz keeps its **settings** in the browser's local storage, so they survive a
 
 PET-MAD model files, once downloaded, are kept in the browser's cache, so a model loads again without a new download. The region last chosen for an image export (see [Export & Share Links](#sharing-export/export-share)) is kept for the browser session only.
 
+The [desktop app](#loading-structures/CLI_OS), and windows opened from Python or by `crysviz-mcp`, are served from `http://127.0.0.1:29317`. Their settings belong to that address, apart from those of crysviz.org, and carry over between launches. A launch that finds the port taken uses another one and starts with the defaults.
+
 **Loaded structures themselves are not kept**: a reload starts with the default structure. Saving a `.crysviz` file (see [Export & Share Links](#sharing-export/export-share)) keeps a session.
 
 <!-- Not yet in CrysViz (Keep structures after reload needs more testing):
@@ -97,6 +99,7 @@ Only through features that are used explicitly:
 - **ASE backend** — a connected backend, at the address in the Atomistic window's **server** field (`http://localhost:5001` unless changed), receives the structure's positions, species and lattice (see [Connecting an ASE Backend](#backend/ase-backend)). A backend run by someone else (reached through a forwarded port) may keep its own server logs.
 - **Downloads of program components**, which send no structure data: PET-MAD model weights (from Hugging Face), models and catalogues added **from a link…** (from the server the link points to; an added catalogue is fetched again in each session, so that new models in it appear), SciPy/Pyodide for EOS fitting, Plotly for some plots, and the QR-code library for the Share dialog (from public CDNs).
 - **Widget mode** `#load-url=` fetches the URL the embedding page supplies.
+- **MCP server** — with `crysviz-mcp`, what its tools return (structure data, numbers, pictures) goes to the MCP client and from there to the AI model the client uses (see [Command Line, Standalone App & Python API](#loading-structures/CLI_OS)).
 
 ## Privacy notes
 

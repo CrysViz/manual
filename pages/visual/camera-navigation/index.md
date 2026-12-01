@@ -1,6 +1,6 @@
 # Visual: Camera & Navigation
 
-The viewer uses trackball-style controls, so the camera orbits the structure rather than being constrained to a fixed up-axis. Camera controls are split across two surfaces: the floating **View** window (axis snapping, reset, camera lock) and the Visual window's **Camera** section (projection, motion behaviour, speed, and syncing the camera across browser tabs).
+The viewer uses trackball-style controls, so the camera orbits the structure rather than being constrained to a fixed up-axis. Camera controls are split across two surfaces: the floating **View** window (axis snapping, step rotation, reset, camera lock) and the Visual window's **Camera** section (projection, motion behaviour, speed, and syncing the camera across browser tabs).
 
 - **Rotate** — click and drag anywhere in the scene.
 - **Pan** — right-click and drag (or two-finger drag on trackpads/touch devices).
@@ -24,7 +24,28 @@ Both are also in the [functionality search](#basics/functionality-search): type 
 
 <img src="reset_menu.png" alt="The View toolbar with Reset (the cube) marked 3, and the menu that a long press on it opens, marked 5: Recenter, Recenter and fit, Cancel" width="418">
 
-**Long-press** any axis button ① ② (about half a second) to reveal a pair of step-rotate arrows (▲/▼) beside it — each click rotates the camera 5° around that axis while keeping it visually fixed on screen, for a precise off-axis view. The arrows fade away again after a moment. The View window's **≡ menu** has a **Stepwise buttons** setting to keep the arrows always visible (**On**), hide them entirely (**Off**), or reveal them on **Long press** (the default).
+### Step-rotate arrows and the step angle
+
+**Long-press** any axis button ① ② (about half a second) to reveal a pair of step-rotate arrows ⑥ (▲/▼) above and below it. Each click turns the camera by the step angle about that axis, ▲ one way and ▼ the other, while the axis stays fixed on screen, for a precise off-axis view; the zoom and the pan are kept. The arrows disappear again about two and a half seconds after the last click on them, or straight away at a click elsewhere.
+
+<img src="step_field.png" alt="The View toolbar with the step-rotate arrows ▲ and ▼ revealed above and below the a button, marked 6, and the step field reading 5° under Reset and the padlock, marked 7" width="421">
+
+The **step** field ⑦, under **Reset** and the padlock, appears together with the arrows and holds the step angle: 5° by default, anything from 0.1° to 180°, one value for all six axes. Click into it and type a new angle; decimals such as `2.5` work, with a point or a comma. The arrows turn by the new angle as soon as it is typed, and <kbd>Enter</kbd> or a click elsewhere confirms it; while the field is being edited, the arrows stay up. In the field, <kbd>↑</kbd> / <kbd>↓</kbd> move the angle to the next whole degree up or down (with <kbd>Shift</kbd>, to the next multiple of 10°: 6 → 10 → 20), and <kbd>Esc</kbd> undoes the edit. An entry that is not a valid step — text, 0, or more than 180° — goes back to the step the field had before. The arrows' tooltips name the step, e.g. *Rotate about X (+5°)* and *Rotate about a (−5°)*. The step angle is remembered across reloads.
+
+The View window's **≡** menu sits in its title bar, which is folded to a thin strip above the toolbar by default; a double-click on the strip brings the title bar back. Its **Stepwise buttons** section ⑧ keeps the arrows always visible (**On**, together with the step field), hides them entirely (**Off**), or reveals them on **Long press** (the default). The **Step** row ⑨ below it edits the same step angle as the field, with the same keys, in every mode; the two always show the same value.
+
+<img src="step_menu.png" alt="The View window with its title bar shown and the ≡ menu open: Position (Float, Main dock, Side dock, Default), Stepwise buttons with On, Off and the ticked Long press, marked 8, and the Step row with 5°, marked 9" width="493">
+
+### Rotation about one axis (keyboard)
+
+With a keyboard and a mouse, the rotation can be held to one axis while dragging. With the mouse pointer over the 3D view itself (not over a window floating on it), press:
+
+- <kbd>X</kbd>, <kbd>Y</kbd> or <kbd>Z</kbd> — rotate about the Cartesian x, y or z axis only;
+- <kbd>A</kbd>, <kbd>B</kbd> or <kbd>C</kbd> — rotate about the lattice vector a, b or c only;
+- <kbd>Space <span class="key-sep">+</span> X</kbd>, <kbd>Space <span class="key-sep">+</span> Y</kbd> or <kbd>Space <span class="key-sep">+</span> Z</kbd> — rotate about the screen's x (to the right), y (up) or z (out of the screen) axis, taken as it is when the key is pressed;
+- <kbd>R</kbd> — free rotation again.
+
+A badge at the top of the 3D view says which lock is on, e.g. *Rotation locked to c · R to free*. While it is on, a left-drag with the mouse turns the structure about that axis only — the same rigid turn the step arrows make — while zooming, panning, clicking atoms and box selection work as usual. An axis that points out of the screen turns like a dial when the drag starts well away from the centre of rotation, and follows the horizontal drag nearer to it (dragging right turns clockwise). The lock is not saved: a reload starts with free rotation. Away from the 3D view, the plain letters do nothing.
 
 ### Camera lock
 
@@ -63,12 +84,13 @@ The tabs talk to each other directly inside the browser; nothing goes over the n
 - <kbd>Shift <span class="key-sep">+</span> X</kbd> / <kbd>Shift <span class="key-sep">+</span> Y</kbd> / <kbd>Shift <span class="key-sep">+</span> Z</kbd> — snap to the Cartesian x/y/z axis.
 - <kbd>Shift <span class="key-sep">+</span> A</kbd> / <kbd>Shift <span class="key-sep">+</span> B</kbd> / <kbd>Shift <span class="key-sep">+</span> C</kbd> — snap to the lattice a/b/c vector.
 - <kbd>Shift <span class="key-sep">+</span> R</kbd> — reset the camera view.
+- <kbd>X</kbd> / <kbd>Y</kbd> / <kbd>Z</kbd>, <kbd>A</kbd> / <kbd>B</kbd> / <kbd>C</kbd>, <kbd>Space <span class="key-sep">+</span> X</kbd> / <kbd>Space <span class="key-sep">+</span> Y</kbd> / <kbd>Space <span class="key-sep">+</span> Z</kbd> — with the mouse over the 3D view: rotate about that Cartesian, lattice or screen axis only; <kbd>R</kbd> frees the rotation again (see *Rotation about one axis* above).
 - <kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> I</kbd> — open the Visual window for Perspective/Parallel, Damped/Rotation, Push & Release/Random and the speed slider — none of those individually has its own shortcut, and neither has the camera lock.
 
 ## How to use it
 
 1. Open the View window to see the current axis-snap buttons, or just press one of the axis shortcuts above.
-2. Drag in the 3D view to rotate; long-press an axis button for fine step-rotation, <kbd>Shift <span class="key-sep">+</span> R</kbd> for a full reset, or long-press **Reset** for **Recenter** / **Recenter and fit**.
+2. Drag in the 3D view to rotate (press <kbd>X</kbd>, <kbd>A</kbd> … over the view to hold the rotation to one axis, <kbd>R</kbd> to free it); long-press an axis button for fine step-rotation, with its angle in the **step** field; <kbd>Shift <span class="key-sep">+</span> R</kbd> for a full reset, or long-press **Reset** for **Recenter** / **Recenter and fit**.
 3. Open the **Visual** window's Camera section for Perspective/Parallel, damping, auto-rotation and drag speed; adjust the background from its Scene section when preparing a screenshot or presentation (see [Themes & Display](#basics/themes)).
 4. Unlock the camera to let each loaded structure keep its own view.
 5. To compare tabs side by side, choose **Same view** (or **Same turns**) under **Sync camera across tabs** in every tab that should follow along.

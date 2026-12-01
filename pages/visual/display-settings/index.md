@@ -4,7 +4,7 @@ Two windows decide *what* is drawn and *how big*: the **Features** window holds 
 
 ## The Features window
 
-The **Features** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> U</kbd>, open in the left dock by default) is a column of switches, with two polyhedra settings among them, from top to bottom:
+The **Features** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> U</kbd>, open in the left dock by default) is a column of switches, from top to bottom:
 
 | Switch | Default | What it shows |
 | --- | --- | --- |
@@ -16,9 +16,7 @@ The **Features** window (<kbd>Shift <span class="key-sep">+</span> Alt <span cla
 | **Complete Rings & Fragments** | off | Whole molecules and small rings that a cell face cuts — see [Bonds](#colors-colormaps/atom-bond-styling) |
 | **Show Forces** | off | Force arrows — see [Force Vectors](#vectors/force-vectors) |
 | **Show Spins** | off | Spin arrows — see [Spin Vectors](#vectors/spin-vectors) |
-| **Show Polyhedra** | off | Coordination polyhedra — see [Coordination Polyhedra](#polyhedra/coordination-polyhedra) |
-| **Polyhedra Search** | **Auto** | Not a switch: **Fast**, **Auto** or **Advanced** polyhedra search, with the search in effect written under the buttons (e.g. *auto → advanced (28 atoms; Fast from 2 000)*) — see [Coordination Polyhedra](#polyhedra/coordination-polyhedra) |
-| **Bond breaking tolerance** | 10 % | Not a switch: how much longer than its cutoff a bond, and the polyhedron corner on it, may get during playback, relaxations and MD before it breaks (0–30 %) — see [Trajectory Player](#trajectories/trajectory-player) |
+| **Show Polyhedra** | off | Coordination polyhedra. The **Fast**, **Auto** (default) and **Advanced** buttons at the end of its line choose the polyhedra search; their tooltips say which search runs — see [Coordination Polyhedra](#polyhedra/coordination-polyhedra) |
 | **Complete Polyhedra** | off | Extra atoms that complete polyhedra cut by the cell boundary |
 | **Show Volumetric Field** | on | The isosurface of a loaded field — see [Charge Density](#fields/charge-density) |
 | **Show Planes** | on | Crystal planes — see [Crystal Planes](#visual/crystal-planes) |
@@ -28,7 +26,7 @@ Switching a feature on also opens its configuration window (Forces, Spins, Polyh
 
 **Shared view for all structures** is a lock. While it is **on** (the default), the switches are one set shared by every structure in the [Files window](#loading-structures/files-window). Turned **off**, each structure remembers its own switches, so polyhedra can be shown for one phase and not for another, say; switching rows then restores that row's settings. Turning the lock back on asks for confirmation, because every structure then adopts the current switches. The camera has a matching lock in the View window (see [Camera & Navigation](#visual/camera-navigation)).
 
-<img src="features_window.png" alt="The Features window with its master switches, Polyhedra Search set to Auto (auto → advanced (28 atoms; Fast from 2 000)) and the Bond breaking tolerance of 10 % with its help text" width="382">
+<img src="features_window.png" alt="The Features window with its master switches from Shared view for all structures to Show CIF Errors, and Show Polyhedra with the Fast, Auto and Advanced buttons on its line, Auto selected" width="380">
 
 ## The Visual window: Sizes
 

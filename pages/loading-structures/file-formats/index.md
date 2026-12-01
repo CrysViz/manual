@@ -44,7 +44,7 @@ A CIF that declares a space group (operations, a Hermann–Mauguin name, or a nu
 
 CrysViz offers a range of options to open structure or molecule files:
 
-1. **Click 📁 Upload** in the [Files window](#loading-structures/files-window) and select one or more files from the computer.
+1. **Click Open** in the [Files window](#loading-structures/files-window) and select one or more files from the computer.
 
    <img src="FileBrowser_Annotated.png" alt="The Files window with the Upload, Paste Text and Download buttons" width="600">
 
@@ -56,7 +56,7 @@ CrysViz offers a range of options to open structure or molecule files:
 
 3. **Paste Text** — paste the contents of a file (or a database URL/ID) into the text box; see [Online Databases](#loading-structures/online-databases).
 
-4. **From the command line or Python** — the `crysviz` launcher opens files from any OS, and `#load-file=` / `#load-url=` routes load a file straight from a URL; see [Command Line, Standalone App & Python API](#loading-structures/CLI_OS).
+4. **From the command line, Python or an AI assistant** — the `crysviz` desktop app opens the files named on its command line, a Python `Viewer` loads files with `load()`, `crysviz-mcp` lets an MCP client such as Claude load them, and `#load-file=` / `#load-url=` routes load a file straight from a URL; see [Command Line, Standalone App & Python API](#loading-structures/CLI_OS).
 
 CrysViz parses everything fully client-side — nothing is uploaded anywhere.
 

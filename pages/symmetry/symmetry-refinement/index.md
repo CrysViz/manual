@@ -1,10 +1,10 @@
 # Symmetry Analysis: Symmetry Refinement
 
-The **Symmetry** window runs symmetry analysis on the current structure using the Moyo WASM module (from the developers of spglib) — no data leaves the device. It is a column of cards: **Symmetry information**, **Symmetrize cell**, **Asymmetric unit** and **Wyckoff positions**, with a status line underneath. Atoms hidden with the Hide tool are left out of the analysis.
+The **Symmetry** window runs symmetry analysis on the current structure using the Moyo WASM module (from the developers of spglib) — no data leaves the device. It is a column of cards: **Symmetry information**, **Symmetrize cell**, **Asymmetric unit**, **Symmetry elements** and **Wyckoff positions**, with a status line underneath. Atoms hidden with the Hide tool are left out of the analysis.
 
 ## Tolerance
 
-The **Tolerance (Å)** field in the first card sets how far atoms may sit from their ideal symmetric positions and still be treated as symmetric: **raise it** (e.g. from the default `0.01` up to `0.1`) when a slightly distorted structure isn't recognised as symmetric, or **lower it** to be stricter. The status line reports when a search fails and which way to move: "Tolerance too small — raise it" / "Tolerance too large — lower it". The value entered here is reused by every other symmetry feature — the Wyckoff editor, the asymmetric unit and the symmetrised CIF export.
+The **Tolerance (Å)** field in the first card sets how far atoms may sit from their ideal symmetric positions and still be treated as symmetric: **raise it** (e.g. from the default `0.01` up to `0.1`) when a slightly distorted structure isn't recognised as symmetric, or **lower it** to be stricter. The status line reports when a search fails and which way to move: "Tolerance too small — raise it" / "Tolerance too large — lower it". The value entered here is reused by every other symmetry feature — the Wyckoff editor, the asymmetric unit, the symmetry elements and the symmetrised CIF export; symmetry elements on show are worked out again as soon as it changes.
 
 ## Get Symmetry Info
 
@@ -19,9 +19,12 @@ Two buttons, **Prim. Cell** and **Conv. Cell**, symmetrise the structure to its 
 
 > **Note:** Symmetrising does **not** overwrite the structure. It creates a new entry in the Files window (named `sym_prim_<original name>` or `sym_conv_<original name>`) and selects it, so the original structure stays untouched and the two can be compared side by side.
 
+With the Wyckoff editor on, the new entry is locked too, at the same tolerance, so the work stays in Wyckoff mode (see [Wyckoff Mode](#symmetry/wyckoff-mode)).
+
 ## The other cards
 
 - **Asymmetric unit** — draws the irreducible wedge of the space group inside the conventional cell; see [Asymmetric Unit](#symmetry/asymmetric-unit).
+- **Symmetry elements** — **Show Symmetry Elements** draws the mirror and glide planes, rotation and screw axes, inversion centres and rotoinversion points of the space group with the symbols of the International Tables; see [Symmetry Elements](#symmetry/symmetry-elements).
 - **Wyckoff positions** — **Enable Wyckoff Editor** locks the structure to its symmetry for orbit-wise editing; see [Wyckoff Mode](#symmetry/wyckoff-mode).
 
 The Files window's **Parameters** section lists the Wyckoff positions of the selected structure (one row per orbit) — from the lock, the CIF's declared symmetry, or Moyo at a fixed 10⁻⁵ Å, not this window's tolerance — and the **CIF (symmetry)** export writes the structure symmetrised at a chosen tolerance — see [The Files Window](#loading-structures/files-window) and [Export & Share Links](#sharing-export/export-share).
@@ -37,7 +40,7 @@ For editing atoms while respecting the detected symmetry, see [Wyckoff Mode](#sy
 
 > **Shortcut:** <kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> K</kbd> opens the Symmetry window directly.
 
-<img src="symmetry_panel.png" alt="The Symmetry window: Symmetry information, Symmetrize cell, Asymmetric unit and Wyckoff positions cards" width="400">
+<img src="symmetry_panel.png" alt="The Symmetry window for C₃N₄ after Get Symmetry Info: the Symmetry information card with Tolerance 0.01, Pnnm, Hall -P 2 2n, number 58 and protostructure A3B4_oP28_58_3g_4g:C-N, then the Symmetrize cell, Asymmetric unit, Symmetry elements and Wyckoff positions cards" width="380">
 
 ## Walkthrough: find the symmetry of a slightly distorted structure
 

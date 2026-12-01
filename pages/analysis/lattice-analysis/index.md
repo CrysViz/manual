@@ -14,9 +14,11 @@ The table lists each parameter for the frame on screen (**Shown**) and its **Min
 
 ## The plots
 
-**Show plots** opens the **Lattice Plots** window with five cards: **Cell lengths a, b, c**, **Cell angles α, β, γ**, and one card per angle. Every plot is wired to the viewer: hover a point for its values, **click a point to show that frame** (and row) in the 3D view, and the point currently on screen is ringed in each plot. Each card has the usual **🌓** / **📥 Export PNG** / **⛶** buttons and can be made taller by dragging its bottom-right corner.
+**Show plots** opens the **Lattice Plots** window with five cards: **Cell lengths a, b, c**, **Cell angles α, β, γ**, and one card per angle. Every plot is wired to the viewer: hover a point for its values, **click a point to show that frame** (and row) in the 3D view, and the point currently on screen is ringed in each plot. Each card has, from left to right, a font-size slider **A**, **🌓** (light/dark), **📥** (Export PNG) and **⛶** (expand), and can be made taller by dragging its bottom-right corner.
 
-<img src="lattice_analysis.png" alt="The Lattice Analysis window and the Lattice Plots cards for a relaxation" width="760">
+The font-size slider **A**, left of these buttons, sets the size of the tick labels, 7–28 px (shown beside it); the axis titles, the legend and the other text scale with it, and the plot's margins grow with them. **↺**, or a double-click on the **A** or the size, goes back to 11 px. The font size is one setting for every plot in CrysViz — the EOS, Lattice and Phonon plots, the analysis histograms and the Trajectory plot: moving one slider moves them all, so exported PNGs share one font size. It is remembered across reloads.
+
+<img src="lattice_analysis.png" alt="The Lattice Analysis window for the 49-frame relaxation Cu3Au_vcrelax_EMT.geom (Points, Sort by, Show plots, Custom x axis, Copy table, Export CSV and the a/b/c/α/β/γ table) beside the 3D view, and the Lattice Plots window with the cards Cell lengths a, b, c, Cell angles α, β, γ and α, each with its font-size slider and its light/dark, export and expand buttons" width="1500">
 
 ## How to use it
 
@@ -39,11 +41,11 @@ Sample file: <a href="samples/Cu3Au_vcrelax_EMT.geom" download>Cu3Au_vcrelax_EMT
 
 2. Click **Show plots** ①. The **Lattice Plots** window opens in the side dock, with the cell lengths and angles against frame. The three lengths start at 7.71, 7.20 and 7.64 Å and end within 0.01 Å of each other at 7.41–7.42 Å; γ goes from 87.7° to 90.0°, while α and β stay at 90°. So the strained supercell relaxes back to a cubic cell — about 3.71 Å per Cu₃Au unit cell, since this is a 2 × 2 × 2 supercell. The white ring on each curve marks the frame on screen.
 
-   <img src="wt_lattice_2.png" alt="The Lattice Plots window: cell lengths a, b and c and cell angles α, β and γ against frame; the lengths converge to about 7.42 Å and γ rises from 87.7° to 90°, with the last frame ringed" width="460">
+   <img src="wt_lattice_2.png" alt="The Lattice Plots window: cell lengths a, b and c and cell angles α, β and γ against frame; the lengths converge to about 7.42 Å and γ rises from 87.7° to 90°, with the last frame ringed; under each card the font-size slider at 11 px and the light/dark, export and expand buttons" width="496">
 
 3. Click a point in a plot to show that frame — here frame 6 on the *a* curve ②. The rings move to frame 6 in every plot, the 3D view shows that frame's strained cell, and the **Shown** column of the table updates: *a* = 7.6980 Å, *b* = 7.1890 Å, *c* = 7.6231 Å and γ = 87.870°. The **Step** box of the file's row in the Files window also reads 6.
 
-   <img src="wt_lattice_3.png" alt="The Cell lengths card with the frame-6 point of the a curve marked 2; the white rings sit on frame 6 of a, b and c" width="496">
+   <img src="wt_lattice_3.png" alt="The Cell lengths card with the frame-6 point of the a curve marked 2; the white rings sit on frame 6 of a, b and c; below, the font-size slider and the card's buttons" width="496">
 
    <img src="wt_lattice_4.png" alt="The Lattice Analysis table after the click: Shown a 7.6980, b 7.1890, c 7.6231 Å, α 89.998, β 89.997, γ 87.870°" width="336">
 

@@ -1,6 +1,6 @@
 # Analysis: Polyhedra Analysis
 
-The **Polyhedra** window's **Histograms** section opens four independent analysis windows — **Type**, **Inspector**, **Connectivity** and **Volume**, each with an **Open** button — all driven off the same polyhedra computation. They open in the side dock, stay open and live-updating across structure switches, and refresh after every polyhedra rebuild. The three histograms each have the usual **🌓** theme, **📥 Export PNG** and **⛶** fullscreen buttons.
+The **Polyhedra** window's **Histograms** section opens four independent analysis windows — **Type**, **Inspector**, **Connectivity** and **Volume**, each with an **Open** button — all driven off the same polyhedra computation. They open in the side dock, stay open and live-updating across structure switches, and refresh after every polyhedra rebuild. The three histograms each have the usual row of controls: a font-size slider **A**, **🌓** (light/dark), **📥 Export PNG** and **⛶** (fullscreen). The **A** slider sets the size of the tick labels, 7–28 px (shown beside it); the axis titles, the legend and the other text scale with it, and the plot's margins grow with them. **↺**, or a double-click on the **A** or the size, goes back to 11 px. The font size is one setting for every plot in CrysViz — the EOS, Lattice and Phonon plots, the analysis histograms and the Trajectory plot: moving one slider moves them all, so exported PNGs share one font size. It is remembered across reloads.
 
 ## Polyhedra Type Histogram
 
@@ -39,7 +39,7 @@ For a CIF loaded with its errors, each length and angle label also shows its err
 3. For the histograms, click a bar (or a list row) to highlight the corresponding atoms, bonds or polyhedra in the 3D view.
 4. For the Inspector, double-click a polyhedron or its centre atom in the 3D view to populate the summary and mini-render; double-click a different one to switch.
 
-<img src="polyhedra_panel.png" alt="The Polyhedra window: Type / Inspector / Connectivity / Volume histograms, the detection options and the Colour section with Colour by Style" width="382">
+<img src="polyhedra_panel.png" alt="The Polyhedra window: Open buttons for the Type, Inspector, Connectivity and Volume windows under Histograms, the Use Chemical Filter, Detect Cages (slower) and Use WASM (faster) switches, the Bond breaking tolerance of 10 % with its help text, and the Colour section with Colour by Style" width="380">
 
 ## Walkthrough: inspect the TiO₆ octahedra of rutile
 
@@ -78,6 +78,6 @@ Direct
 
 3. Back in the Polyhedra window, click **Open** ④ next to **Connectivity**. The Polyhedra Connectivity window opens as a second tab in the side dock. Its bar chart counts the links between pairs of TiO₆ octahedra by what they share — a **Corner** (one O atom) or an **Edge** (two O atoms) — per unit cell, and the list below names each link. In rutile the octahedra share edges to form chains along *c*, and neighbouring chains share corners: **Corner** reads 8 and **Edge** 2, one shared edge per chain in the cell. Click the **Edge** bar ⑤: the O atoms of the shared edges turn yellow, in every periodic copy drawn. In rutile every O atom lies on a shared edge, so all of them light up; a click on one **Edge** row of the list instead lights up only the two O atoms of that edge. Click the bar again to clear the highlight.
 
-   <img src="wt_polyanalysis_4.png" alt="The Polyhedra Connectivity window with a Corner bar of 8 and an Edge bar of 2 for TiO6 – TiO6, the Edge bar marked 5, and the list of links below; in the scene every O atom is highlighted yellow" width="975">
+   <img src="wt_polyanalysis_4.png" alt="The Polyhedra Connectivity window, next to the Polyhedron Inspector tab, with a Corner bar of 8 and an Edge bar of 2 for TiO6 – TiO6, the Edge bar marked 5, the list of links below, and under it the font-size slider at 11 px and the light/dark, export and expand buttons; in the scene every O atom is highlighted yellow" width="1079">
 
 In short: the Inspector measures how far one polyhedron is from a regular shape, and the Connectivity window shows how the polyhedra are linked. The **Type** and **Volume** windows, opened the same way, summarise all polyhedra at once.

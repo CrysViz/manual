@@ -4,7 +4,7 @@
 
 - Everything runs on the device itself, so large structures, long trajectories, volumetric fields and in-browser MD all use its own CPU, GPU and memory. A freeze of a few seconds during a heavy step is expected on smaller devices.
 - **Ray tracing** and **path tracing** are much slower than the default pipeline. Switch back to **Depth peeling (default)** in the Visual window's **Rendering** section while working, and use the tracers only for the final image (see [Rendering & Display Quality](#visual/rendering-quality)).
-- For trajectory playback, keep the Trajectory window's **Render** setting on **Auto**: it moves atoms, bonds and polyhedra in place instead of rebuilding every frame, also while atoms are coloured by force, bonds by length or polyhedra by a property. With polyhedra on a large cell, leave Features ▸ **Polyhedra Search** on **Auto** (or **Fast**) and **Complete Polyhedra** off. On structures of 20,000 atoms or more, **Show Bonds**, **Neighbour Bonds**, **Show Polyhedra**, **Complete Polyhedra** and **Show Periodic Images** are greyed out while a trajectory plays — pause first to change them (see [Trajectory Player](#trajectories/trajectory-player)).
+- For trajectory playback, keep the Trajectory window's **Render** setting on **Auto**: it moves atoms, bonds and polyhedra in place instead of rebuilding every frame, also while atoms are coloured by force, bonds by length or polyhedra by a property. With polyhedra on a large cell, leave the polyhedra search (Features ▸ **Show Polyhedra** ▸ **Fast | Auto | Advanced**) on **Auto** (or **Fast**) and **Complete Polyhedra** off. On structures of 20,000 atoms or more, **Show Bonds**, **Neighbour Bonds**, **Show Polyhedra**, **Complete Polyhedra** and **Show Periodic Images** are greyed out while a trajectory plays — pause first to change them (see [Trajectory Player](#trajectories/trajectory-player)).
 - Firefox and Chrome currently work best.
 
 ## The 3D view stays empty or black
@@ -47,12 +47,12 @@ The structure has **fractionally occupied sites** (from a CIF, for example). Int
 - *… runs in the browser and is limited to … atoms*: the in-browser potentials take up to 15,000 atoms (NEP) and 1,000 atoms (PET-MAD). Use a smaller cell, NEP instead of PET-MAD, or a model on an ASE server, which has no such limit (see [The Atomistic Window](#backend/backend-modes)). An EOS scan, the phonon mode map's scan supercell and Order Structure's **Compare Energy** are checked the same way before they start.
 - *This structure has vacancies (Va) with the Wyckoff lock on…*: under the [Wyckoff lock](#symmetry/wyckoff-mode) MD and relaxations move each orbit of equivalent atoms as one, which a vacancy has no place in. Resolve the vacancies in a supercell first (**Order Structure**), or turn the Wyckoff lock off.
 - *… has no parameters for …*: the chosen model does not cover one of the structure's elements; pick another model or potential.
-- With **ASE**, nothing is computed until a server runs: start `python backend/server.py` and click **Connect** (see [Connecting an ASE Backend](#backend/ase-backend)).
+- With **ASE**, nothing is computed until a server runs: start `crysviz-mlip-server` (from `pip install 'crysviz[mlip-server]'`, or `crysviz[mace]` for the default MACE model) and click **Connect**; *no ASE server at http://localhost:5001* means none is listening at the **server** address (see [Connecting an ASE Backend](#backend/ase-backend)).
 - An orange *For pressures above 5 GPa, PET‑MAD models are recommended* warning is not an error: NEP89 is not reliable at high pressure, and the run still starts.
 
 ## Relax, MD or a scan cannot be started
 
-CrysViz runs one computation with a potential at a time: an MD run, a relaxation, an EOS scan (**Compute from potential**), a phonon mode-map scan or Order Structure's **Compare Energy**. While one is going, the start buttons of the others are greyed out, and their tooltip names what is running (*An MD run is running — one run at a time*). Stop that run with its own **Stop** button, or wait for it to finish (see [The Atomistic Window](#backend/backend-modes)). A single **EFS** is not held back.
+CrysViz runs an MD run, a relaxation and an EOS scan (**Compute from potential**) one at a time. While one is going, the start buttons of the others are greyed out; stop that run with its own **Stop** button, or wait for it to finish (see [The Atomistic Window](#backend/backend-modes)). A single **EFS** is not held back.
 
 ## A large trajectory asks what to load
 
