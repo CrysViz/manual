@@ -17,27 +17,12 @@ If CrysViz contributed to published work, please cite it. This helps us keep dev
 @misc{crysviz_arxiv,
   author        = {Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
                    ten Eikelder, Henricus R. A. and Armiento, Rickard and Trybel, Florian},
-  title         = {{CrysViz}: A Portable, Browser-Based Tool for Crystal Structure
+  title         = {CrysViz: A Portable, Browser-Based Tool for Crystal Structure
                    Visualisation and Analysis},
   year          = {2026},
   eprint        = {2611.41613},
   archivePrefix = {arXiv},
   url           = {https://arxiv.org/abs/2611.41613}
-}
-```
-
-To cite the software itself, with the version used:
-
-> A. S. Parackal, O. Bulancea-Lindvall, H. R. A. ten Eikelder, R. Armiento, and F. Trybel, *CrysViz — Crystal Structure Visualisation & Analysis*, version 0.11 (2026). [https://crysviz.org](https://crysviz.org)
-
-```bibtex
-@software{crysviz_software,
-  author  = {Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
-             ten Eikelder, Henricus R. A. and Armiento, Rickard and Trybel, Florian},
-  title   = {CrysViz -- Crystal Structure Visualisation \& Analysis},
-  version = {0.11},
-  year    = {2026},
-  url     = {https://crysviz.org}
 }
 ```
 
