@@ -19,7 +19,7 @@ Paste a POSCAR/OUTCAR/CIF snippet, drop a file, or grab a structure from an OPTI
   <a class="chapter-card" href="#loading-structures/files-window">
     <span class="chapter-card-num">02</span>
     <span class="chapter-card-title">Loading, Building &amp; Modifying Structures</span>
-    <span class="chapter-card-desc">The Files window, file formats, online databases, the command line and Python API, supercells, cell boundaries, and building or editing structures.</span>
+    <span class="chapter-card-desc">The Files window, file formats, online databases, the command line, Python API and MCP server, supercells, cell boundaries, and building or editing structures.</span>
   </a>
   <a class="chapter-card" href="#visual/camera-navigation">
     <span class="chapter-card-num">03</span>
@@ -69,7 +69,7 @@ Paste a POSCAR/OUTCAR/CIF snippet, drop a file, or grab a structure from an OPTI
   <a class="chapter-card" href="#backend/backend-modes">
     <span class="chapter-card-num">12</span>
     <span class="chapter-card-title">Atomistic &amp; Compute</span>
-    <span class="chapter-card-desc">The Atomistic window, relaxations and MD with the NEP and PET-MAD potentials, and the optional ASE backend for server-side relaxations.</span>
+    <span class="chapter-card-desc">The Atomistic window, relaxations and MD with the NEP and PET-MAD potentials, and the optional ASE backend, which computes with any ASE calculator on a server of one's own.</span>
   </a>
   <a class="chapter-card" href="#sharing-export/export-share">
     <span class="chapter-card-num">13</span>

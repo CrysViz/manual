@@ -95,7 +95,7 @@ The errors are saved with the structure in a `.crysviz` file and in a share link
 
 ## How to use it
 
-1. Load a CIF that gives errors (drag it into CrysViz, or use **Upload** in the Files window).
+1. Load a CIF that gives errors (drag it into CrysViz, or use **Open** in the Files window).
 2. In the dialog, tick **Also read the errors** (or press **Read the errors** for a CIF without symmetry).
 3. Measure a distance or an angle with the Measure toolbar, or select atoms and press **Inspect** for the Selection Inspector: values appear with their error, e.g. `1.6047(17) Å`.
 4. Unfold **Parameters** in the Files window to read the cell, the positions and the Wyckoff coordinates with their errors, and copy them with **⧉**.

@@ -44,6 +44,7 @@ remove lines. Notes up here above the first heading are left alone.
 
 ## [Loading, Building & Modifying Structures](loading-structures)
 - [The Files Window](files-window)
+- [Examples](examples)
 - [File Formats](file-formats)
 - [Online Databases](online-databases)
 - [Command Line, Standalone App & Python API](CLI_OS)
@@ -80,6 +81,7 @@ remove lines. Notes up here above the first heading are left alone.
 
 ## [Symmetry Analysis](symmetry)
 - [Symmetry Refinement](symmetry-refinement)
+- [Symmetry Elements](symmetry-elements)
 - [Wyckoff Mode](wyckoff-mode)
 - [Asymmetric Unit](asymmetric-unit)
 
@@ -107,5 +109,6 @@ remove lines. Notes up here above the first heading are left alone.
 
 ## [Sharing, Export & Storage](sharing-export)
 - [Export & Share Links](export-share)
+- [Video Export & Showroom](video-export)
 - [Embedding CrysViz (Widget Mode)](widget-mode)
 - [Storage & Privacy](storage-privacy)

@@ -57,7 +57,7 @@ Any `CHGCAR` works. The screenshots use a model density of silicon (8-atom cubic
 
 Sample file: <a href="samples/Si_model_CHGCAR" download>Si_model_CHGCAR</a>.
 
-1. Click **📁 Upload** ① in the Files window and choose the `CHGCAR` (or drag the file onto the scene). A CHGCAR holds the structure as well as the density on a grid, so the file appears as its own row ② in the Files window — the highlighted row is the structure on screen — and CrysViz draws an isosurface at a suggested level straight away.
+1. Click **Open** ① in the Files window and choose the `CHGCAR` (or drag the file onto the scene). A CHGCAR holds the structure as well as the density on a grid, so the file appears as its own row ② in the Files window — the highlighted row is the structure on screen — and CrysViz draws an isosurface at a suggested level straight away.
 
    <img src="wt_chg_1.png" alt="The Files window with the Upload button marked 1 and the new, highlighted Si_model_CHGCAR row marked 2" width="394">
 

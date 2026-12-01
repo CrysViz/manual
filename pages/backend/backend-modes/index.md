@@ -8,7 +8,7 @@ The potential is picked first; it stays selected when switching between Relax an
 
 - **NEP** — the built-in **NEP89** neuroevolution potential (from GPUMD, compiled to WebAssembly), covering 89 elements. It runs entirely on the device, needs no download and works offline. It is the smallest and fastest of the three, the quickest choice for MD on large cells, and the least accurate.
 - **PET-MAD** — a Point Edge Transformer trained on the MAD dataset (PBEsol, 85 elements), run on the device by mlip.cpp compiled to WebAssembly. Its weights are downloaded once and then cached by the browser. Its controls are described below.
-- **ASE** — a compute server run on a machine of one's own (`python backend/server.py`), with full models such as MACE, Orb or PET-MAD in PyTorch on the CPU or GPU. **server** holds its address, **Connect** / **Disconnect** and a status line follow, and a **model** menu appears when the server offers several models. See [Connecting an ASE Backend](#backend/ase-backend).
+- **ASE** — any ASE calculator on a server run on a machine of one's own, `crysviz-mlip-server` from the `crysviz` Python package: MACE-MPA-0 by default, or full models such as PET-MAD, Orb or SevenNet in PyTorch on the CPU or GPU. **server** holds its address, **Connect** / **Disconnect** and a status line follow, a **model** menu appears when the server offers several models, and the **example servers** link leads to ready servers for the common universal potentials. See [Connecting an ASE Backend](#backend/ase-backend).
 
 ### The PET-MAD controls
 
@@ -49,7 +49,7 @@ Two tabs choose the action: **Relax** (selected when the window first opens) sho
 
 While a relaxation or MD run is going, a progress bar under its buttons and the window's title bar show how far it is (*Relax step 12*, *MD 44%*), so the progress stays visible with the window collapsed.
 
-**One run at a time.** An MD run, a relaxation, an EOS scan (**Compute from potential**), a phonon mode-map scan and Order Structure's **Compare Energy** each evaluate the potential over and over, so CrysViz runs one of them at a time, across all windows: while one is going, the start buttons of the others are greyed out, and their tooltip says what is running (*An MD run is running — one run at a time*). That holds across the Relax/MD switch too; the running one's own stop button ends it. A single **EFS** is not held back. Other structures can be selected and looked at meanwhile: the live view of the run pauses, and the run keeps to its own structure and saves its frames to its own trajectory (see [Relaxation & Molecular Dynamics](#backend/relaxation-md)).
+**One run at a time.** An MD run, a relaxation and an EOS scan (**Compute from potential**) run one at a time: while one is going, **start**, **Relax** and the EOS window's **Compute** are greyed out, also across the Relax/MD switch, and the running one's own stop button ends it. A single **EFS** is not held back. Other structures can be selected meanwhile; the run keeps to its own structure and saves its frames to its own trajectory (see [Relaxation & Molecular Dynamics](#backend/relaxation-md)).
 
 Symmetry analysis is not an action here: it has its own [Symmetry window](#symmetry/symmetry-refinement).
 
@@ -83,8 +83,8 @@ Sample file: <a href="samples/Cu3Au.vasp" download>Cu3Au.vasp</a>.
 
    <img src="wt_potentials_2.png" alt="The Atomistic window with PET-MAD marked 2 and Load model marked 3: the model menu (PET-MAD xs, 17 MB), the backend menu cpu, local .gguf, multi-threaded off, threads auto, the status PET-MAD ready: pet-mad-xs.gguf (cpu, 1 thread, worker), and the EFS card with -4.200333 eV, 0.02437 eV/Å and 2.68 GPa" width="392">
 
-3. Click **ASE** ④. The **server** field (*http://localhost:5001*), **Connect**, **Disconnect** and *Backend: not connected* replace the PET-MAD controls, the accuracy warning adds a sentence about the server's model, and the EFS pill switches to **server**: with ASE the structure is sent to a compute server run on a machine of one's own, so nothing is computed until one is running (see [Connecting an ASE Backend](#backend/ase-backend), which has a walkthrough with a server).
+3. Click **ASE** ④. The line under the picker reads *ASE: start crysviz-mlip-server on your machine (pip install crysviz[mace]), then Connect (runs connect on first use too).*; the **server** field (*http://localhost:5001*), **Connect**, **Disconnect**, *Backend: not connected* and the **example servers** link replace the PET-MAD controls, the accuracy warning adds a sentence about the server's model, and the EFS pill switches to **server**: with ASE the structure is sent to a compute server run on a machine of one's own, `crysviz-mlip-server`, so nothing is computed until one is running (see [Connecting an ASE Backend](#backend/ase-backend), which has a walkthrough with a server).
 
-   <img src="wt_potentials_3.png" alt="The Atomistic window with ASE marked 4: the server field http://localhost:5001, Connect and Disconnect, the status Backend: not connected, and the EFS card with the server pill" width="392">
+   <img src="wt_potentials_3.png" alt="The Atomistic window with ASE marked 4: the hint ASE: start crysviz-mlip-server on your machine (pip install crysviz[mace]), then Connect, the accuracy warning, the server field http://localhost:5001, Connect and Disconnect, the status Backend: not connected, the example servers link, and the EFS card with the server pill" width="380">
 
 NEP needs no download and works offline, so it is the one to start with. To relax this structure or run MD with it, continue with [Relaxation & Molecular Dynamics](#backend/relaxation-md).

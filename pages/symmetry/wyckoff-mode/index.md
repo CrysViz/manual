@@ -19,6 +19,8 @@ Click **Enable Wyckoff Editor** in the Symmetry window's **Wyckoff positions** c
 
 A CIF loaded with its declared symmetry kept also starts in this mode (see [File Formats](#loading-structures/file-formats)). A structure built from a space group in [Add Structure](#loading-structures/add-atoms-structures) loads unlocked; click **Enable Wyckoff Editor** to lock it.
 
+**Symmetrised copies stay locked.** With the editor on, a symmetrised copy made in the Symmetry window — **Conv. Cell**, **Prim. Cell**, or **Make the conventional cell** for the symmetry elements or the asymmetric unit (see [Symmetry Elements](#symmetry/symmetry-elements) and [Asymmetric Unit](#symmetry/asymmetric-unit)) — is locked too, at the same tolerance, so selecting the new row does not drop out of Wyckoff mode. If the new cell cannot be locked, the status line says *The new cell could not be locked: …* with the reason.
+
 ## What changes once it's active
 
 - The **Structure** window's Atoms tab is replaced by a **Wyckoff** tab. Instead of one row per atom, it has one row per element showing its number of orbits; expand it for one row per orbit, labelled with the element, an index, and the Wyckoff multiplicity/letter (e.g. `Na1 4a`), plus meta text showing the site symmetry, the orbit size and how many degrees of freedom that position has (e.g. `2 DOF`, or `fixed` for a position pinned by symmetry, like an inversion centre).
@@ -48,11 +50,11 @@ With the lock active, **✎** opens an editor whose heading shows the space grou
 - **Add Site** — enter an element, pick a **Site** (or *free*), type the coordinates and click **+ Add** to add the site together with every symmetry image of it; a preview says how many atoms that is, or warns if it would overlap an existing atom. Removed orbits are listed with a ↺ to restore them.
 - **Revert Changes** — undoes every change and restores the structure as it was loaded, keeping the symmetry locked.
 
-The Wyckoff letters come from the same ~9 MB space-group tables that the Add Structure generator uses (downloaded once). In a non-conventional cell some letters cannot be expressed and are left out — convert to the conventional cell with **Conv. Cell** to get all of them; *free* always works.
+The Wyckoff letters come from the same ~9 MB space-group tables that the Add Structure generator uses (downloaded once). In a non-conventional cell some letters cannot be expressed and are left out — convert to the conventional cell with **Conv. Cell** to get all of them (the new cell is locked as well); *free* always works.
 
 ## Relaxation and MD under the lock
 
-The lock is respected by the [Atomistic window](#backend/backend-modes): relaxations, MD runs and the **Rattle** tool symmetrise positions, forces and strain, so a locked structure stays in its space group while it relaxes. An NPT run keeps the cell in its crystal system, also with **Cell: shape + volume**. MD draws the starting velocities per orbit of equivalent atoms, which moves as one particle, and counts the temperature over the orbits' free coordinates less the translations the space group allows, so a structure in P1 gives the same temperature with and without the lock. A structure with vacancies (`Va`) is refused by MD and relaxations while the lock is on: the vacancies are resolved in a supercell first (**Order Structure**), or the lock is turned off. See [Relaxation & Molecular Dynamics](#backend/relaxation-md).
+The lock is respected by the [Atomistic window](#backend/backend-modes): relaxations, MD runs and the **Rattle** tool symmetrise positions, forces and strain, so a locked structure stays in its space group while it relaxes. An NPT run changes only the volume of the cell, not its shape, so the cell keeps its crystal system. MD draws the starting velocities per orbit of equivalent atoms, which moves as one particle, and counts the temperature over the orbits' free coordinates less the translations the space group allows, so a structure in P1 gives the same temperature with and without the lock. A structure with vacancies (`Va`) is refused by MD and relaxations while the lock is on: the vacancies are resolved in a supercell first (**Order Structure**), or the lock is turned off. See [Relaxation & Molecular Dynamics](#backend/relaxation-md).
 
 ## How to use it
 
@@ -69,9 +71,9 @@ This uses C₃N₄ (`Pnnm`, number 58); any structure with a free coordinate wor
 
 Sample file: <a href="samples/C3N4.vasp" download>C3N4.vasp</a>.
 
-1. Load the structure, open the **Symmetry** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> K</kbd>) and click **Enable Wyckoff Editor** ① in its **Wyckoff positions** card. CrysViz runs a symmetry analysis at the window's tolerance and groups the atoms into Wyckoff orbits, the sets of atoms that the space group's operations map onto each other. The button turns blue and reads **Disable Wyckoff Editor**, the status line reads "Wyckoff editor active", and the interface takes a blue tint.
+1. Load the structure, open the **Symmetry** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> K</kbd>) and click **Enable Wyckoff Editor** ① in its **Wyckoff positions** card. CrysViz runs a symmetry analysis at the window's tolerance and groups the atoms into Wyckoff orbits, the sets of atoms that the space group's operations map onto each other. The button takes the Wyckoff mode's accent colour (blue in the default palette) and reads **Disable Wyckoff Editor**, the status line reads "Wyckoff editor active", and the interface takes a blue tint.
 
-   <img src="wt_wyckoff_1.png" alt="The Wyckoff positions card with the blue Disable Wyckoff Editor button marked 1 and the status Wyckoff editor active" width="382">
+   <img src="wt_wyckoff_1.png" alt="The Wyckoff positions card with the blue Disable Wyckoff Editor button marked 1 and the status Wyckoff editor active" width="380">
 
 2. The Structure window opens by itself (if it stays folded, click the formula box at the bottom right of the scene). It shows the **Symmetry Locked | Wyckoff Mode Active** badge and the **Wyckoff** tab, which replaces the Atoms tab while the lock is on: one row per element with its number of orbits — C 3, N 4, so the 28 atoms of the cell form 7 orbits of four atoms each. Expand **C** ② and click the first orbit row, *C1 4g* ③, with the meta text `..m | orbit 4 | 2 DOF` and the representative's position (0.177, 0.118, 0.500): all four atoms of the orbit, with their periodic copies, are selected in the scene, and the selection bar at the top of the window reads *4 selected · C×4*. Click **✎** ④ to open the locked **Modify Structure** editor.
 

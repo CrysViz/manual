@@ -29,9 +29,9 @@ Hovering a bar shows its range and atom count. Clicking a bar, or one element's 
 
 **Group by Wyckoff** splits the bars by crystallographic site instead of by element: one segment per site (for example *O2 (2s)*), drawn in shades of the element's colour and listed under the element in the legend. It works in Wyckoff mode only (Symmetry window ▸ **Enable Wyckoff Editor**, or a CIF loaded with its symmetry kept — see [Wyckoff Mode](#symmetry/wyckoff-mode)); otherwise the switch is greyed out and its tooltip says *Activate Wyckoff mode to use this feature*. The atoms of one site carry the same force under the symmetry lock.
 
-The chart has **🌓** (light/dark), **📥** (Export PNG) and **⛶** (fullscreen) buttons and refreshes after every force update, so it follows trajectory frames and MD runs.
+The chart has a font-size slider **A** and **🌓** (light/dark), **📥** (Export PNG) and **⛶** (fullscreen) buttons, and refreshes after every force update, so it follows trajectory frames and MD runs. The **A** slider sets the size of the tick labels, 7–28 px (shown beside it); the axis titles, the legend and the other text scale with it, and the plot's margins grow with them. **↺**, or a double-click on the **A** or the size, goes back to 11 px. The font size is one setting for every plot in CrysViz — the EOS, Lattice and Phonon plots, the analysis histograms and the Trajectory plot: moving one slider moves them all, so exported PNGs share one font size. It is remembered across reloads.
 
-<img src="force_histogram.png" alt="The Force Histogram for step 1 of Cu3Au_vcrelax_EMT.geom: Group by Wyckoff greyed out, Bin width 0.1, Max |F| 2, the stats line N 32, min 0.158, mean 0.768, RMS 0.846, max 1.682 (Au #5) eV/Å, and stacked bars with dark Au and light yellow Cu segments on an |F| axis from 0 to 2 eV/Å" width="468">
+<img src="force_histogram.png" alt="The Force Histogram for step 1 of Cu3Au_vcrelax_EMT.geom: Group by Wyckoff greyed out, Bin width 0.1, Max |F| 2, the stats line N 32, min 0.158, mean 0.768, RMS 0.846, max 1.682 (Au #5) eV/Å, and stacked bars with dark Au and light yellow Cu segments on an |F| axis from 0 to 2 eV/Å; under the chart the font-size slider at 11 px and the light/dark, export and expand buttons" width="500">
 
 ## Shortcuts
 

@@ -17,13 +17,15 @@ Forces, spins and stress (where available) update per frame alongside the struct
 
 ## The trajectory plot
 
-Below the transport controls, a plot shows how the run evolves. Each quantity gets a plot of its own — temperature (**T**, K, with the thermostat's **T target** as a dashed line), total energy (**E tot**, eV), the mean force (**mean |F|**, eV/Å) and the pressure (**P**, GPa) — labelled with its unit and with its smallest and largest value on the axis. A relaxation shows E tot, mean |F| and P; an MD run T, T target, E tot, **E cons** and P; a loaded file what its frames carry. **E cons**, dashed in the energy plot (then labelled *E (eV)*), is the conserved energy of an MD run: the total energy minus what the thermostat and barostat exchanged with the atoms. An MD run's curves start at step 0, the frame it began from, where E tot and E cons are the same; with a sound timestep E cons stays flat, and a slope in it means the timestep is too large (see [Relaxation & Molecular Dynamics](#backend/relaxation-md)). For a loaded file whose frames carry energies, forces or stress, **Compute step stats** in the plot's toolbar builds the mean force and pressure series from the frames' own data (no potential is run) and then disappears. A cursor marks the current frame, and **clicking a point jumps to that frame**. The toolbar also has a light/dark toggle (🌓), **📥** to export the plot as a PNG and **⛶** for full screen.
+Below the transport controls, a plot shows how the run evolves. Each quantity gets a plot of its own — temperature (**T**, K, with the thermostat's **T target** as a dashed line), total energy (**E tot**, eV), the mean force (**mean |F|**, eV/Å) and the pressure (**P**, GPa) — labelled with its unit and with its smallest and largest value on the axis. A relaxation shows E tot, mean |F| and P; an MD run T, T target, E tot and P, with one point per saved frame from the first saved step on (step 0, the frame the run began from, has no point); a loaded file what its frames carry. For a loaded file whose frames carry energies, forces or stress, **Compute step stats** in the plot's toolbar builds the mean force and pressure series from the frames' own data (no potential is run) and then disappears. A cursor marks the current frame, and **clicking a point jumps to that frame**. The toolbar has, from left to right, a font-size slider **A**, a light/dark toggle (🌓), **Compute step stats** while it is offered, **📥** to export the plot as a PNG and **⛶** for full screen. The **A** slider sets the size of the tick labels, 7–28 px (shown beside it); the axis titles, the legend and the other text scale with it, and the plot's margins grow with them. **↺**, or a double-click on the **A** or the size, goes back to 11 px. The font size is one setting for every plot in CrysViz — the EOS, Lattice and Phonon plots, the analysis histograms and this one: moving one slider moves them all, so exported PNGs share one font size. It is remembered across reloads.
+
+<!-- Not yet in CrysViz main (E cons in the MD plot): "A relaxation shows E tot, mean |F| and P; an MD run T, T target, E tot, **E cons** and P; a loaded file what its frames carry. **E cons**, dashed in the energy plot (then labelled *E (eV)*), is the conserved energy of an MD run: the total energy minus what the thermostat and barostat exchanged with the atoms. An MD run's curves start at step 0, the frame it began from, where E tot and E cons are the same; with a sound timestep E cons stays flat, and a slope in it means the timestep is too large (see [Relaxation & Molecular Dynamics](#backend/relaxation-md))." -->
 
 The plots are stacked, sharing one step axis, or set side by side, each with its own step axis, when the plot area is wide and short — the side dock along the bottom edge, a landscape phone, or full screen on a wide window.
 
-<img src="trajectory_player.png" alt="The Trajectory window: transport controls, Speed, Render, Step, Recenter each step, and the trajectory plot with three stacked plots, E tot (eV), mean |F| (eV/Å) and P (GPa), against the frame" width="392">
+<img src="trajectory_player.png" alt="The Trajectory window: transport controls at frame 49 of 49, Speed, Render, Step, Recenter each step, and the trajectory plot with the font-size slider at 11 px, the light/dark, export and expand buttons, and three stacked plots, E tot (eV), mean |F| (eV/Å) and P (GPa), against the frame" width="380">
 
-<img src="traj_plot_wide.png" alt="The same trajectory plot in full screen on a wide window: E tot (eV), mean |F| (eV/Å) and P (GPa) side by side, each with its own frame axis" width="760">
+<img src="traj_plot_wide.png" alt="The same trajectory plot in full screen on a wide window: the font-size slider at the top left, E tot (eV), mean |F| (eV/Å) and P (GPa) side by side, each with its own frame axis" width="1350">
 
 ## Polyhedra and the bond breaking tolerance
 
@@ -33,11 +35,11 @@ What follows applies to playback with **Render** on **Auto**, and equally to rel
 
 Between two frames of one run the polyhedra are the same polyhedra: the same centre atoms and the same corner atoms, at new positions. So the polyhedra search ([Fast or Advanced](#polyhedra/coordination-polyhedra)) runs only at the full rebuilds — during playback as described under **Render** above, during a relaxation or MD run at every 20th update of the viewer. On every frame in between, each corner moves with its atom (with the periodic image of the atom nearest its previous place, so an atom that crosses a cell face stays with its polyhedron), and a polyhedron is re-triangulated only when its shape has changed so much that its old faces would fold. Polyhedra coloured by a property ([Colour Polyhedra by a Property](#polyhedra/colour-polyhedra)) are recoloured on every frame, on a colour range fitted over up to 25 frames of the trajectory. The Polyhedron Inspector, focus regions and exports work with the corners of the frame on screen.
 
-Two settings send every frame through a full rebuild, search included, which is slow on a large cell: **Complete Polyhedra** in the Features window, and a crystal plane's atom filter (**Filter/hide atoms**, see [Crystal Planes](#visual/crystal-planes)) while polyhedra are shown. For smooth playback of a large cell with polyhedra, switch both off and leave **Polyhedra Search** on **Auto**. A polyhedron whose hull cannot be closed at the new positions also sends that one frame down the full path; until the next rebuild has finished, the polyhedra keep their last shape.
+Two settings send every frame through a full rebuild, search included, which is slow on a large cell: **Complete Polyhedra** in the Features window, and a crystal plane's atom filter (**Filter/hide atoms**, see [Crystal Planes](#visual/crystal-planes)) while polyhedra are shown. For smooth playback of a large cell with polyhedra, switch both off and leave the polyhedra search (the **Fast | Auto | Advanced** buttons on the Features window's **Show Polyhedra** line) on **Auto**. A polyhedron whose hull cannot be closed at the new positions also sends that one frame down the full path; until the next rebuild has finished, the polyhedra keep their last shape.
 
 ### Bond breaking tolerance
 
-A bond exists while its length is within the cutoff of its pair of elements. An atom vibrating about a distance close to the cutoff would cross it back and forth, and its bond, and the polyhedron corner on that bond, would appear and vanish from frame to frame. The **Bond breaking tolerance** in the Features window, under **Polyhedra Search**, gives each bond two thresholds:
+A bond exists while its length is within the cutoff of its pair of elements. An atom vibrating about a distance close to the cutoff would cross it back and forth, and its bond, and the polyhedron corner on that bond, would appear and vanish from frame to frame. The **Bond breaking tolerance** in the Polyhedra window, under the **Use WASM (faster)** switch, gives each bond two thresholds:
 
 - a bond that exists breaks only once it is longer than cutoff × (1 + tolerance);
 - a bond that does not exist forms only within the cutoff itself.
@@ -63,7 +65,7 @@ Large `OUTCAR` files are parsed in a background worker with a progress bar, and 
 
 The frames still have to fit in memory: 24 bytes per atom and frame for the positions, as much again for forces (and for spins). 100,000 atoms over 200 frames with forces take about 1 GB. Settings ▸ **Memory** ▸ **Trajectory memory** sets how much a loaded trajectory may take: 2 GiB by default, adjustable from 0.5 to 16 GiB in steps of 0.5 GiB. A trajectory above the limit opens a **Trajectory above the memory limit** dialog that says how many frames and atoms the file has and how much memory they would take, and offers:
 
-- **Every *n*th frame** — every 2nd, 3rd, … frame, chosen so that the frames fit;
+- **Every <em>n</em>th frame** — every 2nd, 3rd, … frame, chosen so that the frames fit;
 - **The first *n* frames** — as many frames from the start as fit;
 - **Everything, and raise the limit to *x* GiB** — loads the whole file and moves the Settings slider to fit it;
 - **Everything, this time** — loads the whole file and leaves the limit as it is;
@@ -80,9 +82,9 @@ An MD run in the [Atomistic window](#backend/relaxation-md) is held to the same 
 <!-- Not yet in CrysViz (frames on disk need more testing): 
 - **Keep the frames on disk** — the frames go to a file in the browser's private file storage on this device as the run saves them, and memory keeps only a little per frame. Offered when the browser storage has room for the file (the dialog says how much is free).
 -->
-- **Save every *n*th step** — the smallest save stride whose frames fit the limit;
-- **Save every *n*th step, and raise the limit to *x* GiB** — the stride asked for, with the Settings slider moved to fit;
-- **Save every *n*th step, this time** — the stride asked for, the limit left as it is;
+- **Save every <em>n</em>th step** — the smallest save stride whose frames fit the limit;
+- **Save every <em>n</em>th step, and raise the limit to *x* GiB** — the stride asked for, with the Settings slider moved to fit;
+- **Save every <em>n</em>th step, this time** — the stride asked for, the limit left as it is;
 - **Cancel** — the run does not start (*MD not started: it would pass the trajectory memory limit.*).
 
 A tab that runs out of memory loses everything in it, so the dialog is worth taking seriously for long runs on large cells. A structure too large for the potential is refused before the dialog appears.
@@ -113,7 +115,7 @@ On structures of 20,000 atoms or more (periodic images included) the player keep
 2. Open the Trajectory window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> T</kbd>) — it becomes available as soon as the selected structure has multiple frames.
 3. Use the playback controls to step (<kbd>Shift <span class="key-sep">+</span> →</kbd>/<kbd>Shift <span class="key-sep">+</span> ←</kbd>) or animate through the trajectory, adjusting **Speed** and **Step** as needed; click the plot to jump to an interesting frame.
 
-> **Note:** There is no video export built into this window — for saving a frame as an image, see [Export & Share Links](#sharing-export/export-share); for how the cell parameters evolve, see [Lattice Analysis](#analysis/lattice-analysis).
+> **Note:** The window has no export of its own. To save a frame as an image, see [Export & Share Links](#sharing-export/export-share); to record the playback as a video, use the Files window's **Download ▾ ▸ Video…** (see [Video Export & Showroom](#sharing-export/video-export)); **Download ▾ ▸ Extended XYZ (all frames)** writes every frame to one file. For how the cell parameters evolve, see [Lattice Analysis](#analysis/lattice-analysis).
 
 ## Walkthrough: play back a relaxation
 
@@ -121,17 +123,17 @@ The trajectory here is a variable-cell relaxation of a strained, rattled 2×2×2
 
 Sample file: <a href="samples/Cu3Au_vcrelax_EMT.geom" download>Cu3Au_vcrelax_EMT.geom</a>.
 
-1. Load the file (drop it onto the 3D view, or **📁 Upload**) and press <kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> T</kbd>: the **Trajectory** window is added to the left dock below the Files window. It opens on the last frame, *49 / 49*, and the plot shows **E tot (eV)**, the energy stored in each frame, against the frame number.
+1. Load the file (drop it onto the 3D view, or **Open** in the Files window) and press <kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> T</kbd>: the **Trajectory** window is added to the left dock below the Files window. It opens on the last frame, *49 / 49*, and the plot shows **E tot (eV)**, the energy stored in each frame, against the frame number.
 
-   <img src="wt_traj_1.png" alt="The Trajectory window at frame 49 of 49, with the E tot (eV) plot and Compute step stats in the plot's toolbar marked 1" width="392">
+   <img src="wt_traj_1.png" alt="The Trajectory window at frame 49 of 49, with the font-size slider, the E tot (eV) plot and Compute step stats in the plot's toolbar marked 1" width="380">
 
 2. Click **Compute step stats** ① in the plot's toolbar. It adds a plot of the mean force **mean |F|** (green, eV/Å) and one of the pressure **P** (purple, GPa) below the energy, from each frame's own forces and stress — no potential is run — and the button disappears. Each plot is labelled with its unit and its smallest and largest value. E tot falls from 1.27 to −0.50 eV, most of it in the first two steps, where the atoms move back from their rattled positions (mean |F| drops from 0.77 to 0.21 eV/Å). After that the cell changes shape: P starts negative (−2.2 GPa, the stretched cell pulls inwards), falls to −4.0 GPa at frame 3, overshoots to +1.5 GPa at frame 15 and settles at 0. At frame 49 the mean force is 0.001 eV/Å — the relaxation has converged.
 
-   <img src="wt_traj_2.png" alt="The trajectory plot after Compute step stats: three stacked plots against the frame, E tot (eV) from 1.3 to −0.5, mean |F| (eV/Å) from 0.77 to 0.00 and P (GPa) between 1.5 and −4.0" width="392">
+   <img src="wt_traj_2.png" alt="The trajectory plot after Compute step stats: the font-size slider at 11 px and three stacked plots against the frame, E tot (eV) from 1.3 to −0.5, mean |F| (eV/Å) from 0.77 to 0.00 and P (GPa) between 1.5 and −4.0" width="342">
 
 3. Drag the frame slider ② all the way to the left. The indicator reads *1 / 49* and the cursor line in the plots moves to frame 1: the rattled, strained start, a visibly sheared cell of 423.7 Å³. Then click the last point of the curves ③ to jump straight back to frame 49: the relaxed cell is a cube again, of 407.9 Å³ (the Structure window, opened from the formula box, lists the volume); the default view looks along its body diagonal, so it appears as a regular hexagon.
 
-   <img src="wt_traj_3.png" alt="The Trajectory window at frame 1 of 49, with the frame slider marked 2 and the last point of the E tot curve marked 3" width="392">
+   <img src="wt_traj_3.png" alt="The Trajectory window at frame 1 of 49, with the frame slider marked 2 and the last point of the E tot curve marked 3" width="380">
 
    <img src="wt_traj_4.png" alt="The 3D view at frame 1 (rattled atoms in a sheared cell) and at frame 49 (the relaxed cubic Cu3Au supercell)" width="760">
 

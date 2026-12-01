@@ -55,6 +55,10 @@
           "title": "The Files Window"
         },
         {
+          "id": "examples",
+          "title": "Examples"
+        },
+        {
           "id": "file-formats",
           "title": "File Formats"
         },
@@ -187,6 +191,10 @@
           "title": "Symmetry Refinement"
         },
         {
+          "id": "symmetry-elements",
+          "title": "Symmetry Elements"
+        },
+        {
           "id": "wyckoff-mode",
           "title": "Wyckoff Mode"
         },
@@ -283,6 +291,10 @@
         {
           "id": "export-share",
           "title": "Export & Share Links"
+        },
+        {
+          "id": "video-export",
+          "title": "Video Export & Showroom"
         },
         {
           "id": "widget-mode",

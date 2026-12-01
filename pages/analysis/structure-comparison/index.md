@@ -41,7 +41,7 @@ This is a lattice-level summary — for atom-level differences, use the 3D overl
 
 ## Walkthrough: compare strained and unstrained silicon
 
-Two related structures are needed. Here they are diamond-structure Si and a copy stretched by 8 % along *c*. Load the strained one from the sample file (**📁 Upload**, or drag it onto the scene). Then click **Paste Text**, paste the unstrained cell below and click **Load Structure**; it appears in the Files window as a row named **pasted**.
+Two related structures are needed. Here they are diamond-structure Si and a copy stretched by 8 % along *c*. Load the strained one from the sample file (**Open**, or drag it onto the scene). Then click **Paste Text**, paste the unstrained cell below and click **Load Structure**; it appears in the Files window as a row named **pasted**.
 
 Sample file: <a href="samples/Si_strained.vasp" download>Si_strained.vasp</a>.
 

@@ -1,8 +1,8 @@
 # Loading, Building & Modifying Structures: Cell, Supercells & Lattice Transforms
 
-The **Cell & Supercell** window gathers everything that reshapes the periodic cell itself, without leaving the browser. Below a **Show Periodic Images** toggle it has five sections: **Supercell**, **Active Cell Boundary**, **Vacuum**, **Order Structure**, and **Lattice Transformation**.
+The **Cell & Supercell** window gathers everything that reshapes the periodic cell itself, without leaving the browser. Below a **Show Periodic Images** toggle it has six sections, from top to bottom: **Supercell**, **Active Cell Boundary**, **Lattice Transformation**, **Vacuum**, **Cut Slab (h k l)** and **Order Structure**.
 
-> **Note:** Editing the raw cell *parameters* (a/b/c/α/β/γ or the matrix) lives in the **Modify Structure** editor, not this window — see [Add Atoms & Structures](#loading-structures/add-atoms-structures). This window is about repeating, growing, bounding, ordering, and transforming the cell.
+> **Note:** Editing the raw cell *parameters* (a/b/c/α/β/γ or the matrix) lives in the **Modify Structure** editor, not this window — see [Add Atoms & Structures](#loading-structures/add-atoms-structures). This window is about repeating, growing, bounding, cutting, ordering, and transforming the cell.
 
 ## Show Periodic Images
 
@@ -22,11 +22,28 @@ A VESTA-style display boundary: one row per lattice direction with a **min** box
 
 Unlike a supercell this is only a display setting: the structure, its atom count and everything that is exported stay the single cell.
 
+## Lattice Transformation
+
+A 3×4 matrix: the left 3×3 block gives the new lattice vectors as combinations of the old ones — row *i* holds the coefficients of new vector *i* in terms of *a*, *b* and *c* — and the rightmost column is a shift of the origin in fractional coordinates, which is subtracted from every atom's fractional coordinates. **Apply** runs the transformation; **Reset** restores the original lattice and atom positions and resets the matrix back to identity/zero.
+
+The atoms keep their fractional coordinates, and their number stays the same: the transformation reshapes the cell and carries the atoms with it, so it changes the structure rather than describing the same crystal in another cell. A diagonal matrix with 1.02 on the diagonal, for example, stretches the cell and the structure by 2 % in every direction. A matrix such as (1 −1 0), (1 1 0), (0 0 1), which in a crystallographic setting picks a cell twice as large, here puts the original atoms into the doubled cell at their old fractional coordinates — a distorted structure with half the density, not a larger cell of the same crystal. For a larger cell of the same crystal, use **Supercell**.
+
 ## Vacuum
 
-Add extra length in Å along **X**, **Y**, **Z** and click **Apply Vacuum**: CrysViz keeps every atom's Cartesian position fixed and stretches each lattice vector by the requested amount, growing the cell without moving the atoms — the standard way to turn a bulk cell into a slab-with-vacuum setup. A running total of vacuum applied so far is shown, the camera recentres, and **Reset Vacuum** undoes all of it in one step, restoring the original lattice.
+Add extra length in Å along **X**, **Y**, **Z** and click **Apply Vacuum**: CrysViz keeps every atom's Cartesian position fixed and stretches each lattice vector by the requested amount, growing the cell without moving the atoms — a quick way to put a molecule in a box or to open a gap along a cell axis. For a surface along any lattice plane, **Cut Slab (h k l)** below builds the slab and its vacuum in one step. A running total of vacuum applied so far is shown, the camera recentres, and **Reset Vacuum** undoes all of it in one step, restoring the original lattice.
 
 > **Note:** Vacuum growth is cumulative per direction — use **Reset Vacuum** to start over rather than entering negative values.
+
+## Cut Slab (h k l)
+
+**Cut Slab** cuts a surface slab out of the crystal: the crystal is cut along the (h k l) plane, made **Layers** repeats of its stacking period thick, and given a gap of **Vacuum (Å)** along the surface normal. Type the Miller indices into **h**, **k** and **l** (whole numbers, not all zero; 1 1 1 at first), the number of **Layers** (1–50, default 4) and the **Vacuum** (0–200 Å, default 15), and click **Cut Slab**. The slab becomes a **new row** in the Files window, named `slab_<hkl>_<name>` (e.g. `slab_110_Cu3Au.vasp`), and is selected; the original structure is left untouched. The line under the button reports the result — *Cut (1 1 0): 16 atoms, 9.18 Å thick, as the new row slab_110_Cu3Au.vasp.* — or says why nothing was cut. The fields keep their values for the next cut.
+
+- **The slab's cell.** *a* and *b* lie in the surface plane (*a* along x, *b* in the xy plane), and *c* is along the surface normal (z), perpendicular to the surface, so the vacuum is a true gap between the slab and its periodic image above it. The length of *c* is the slab's thickness — from the lowest to the highest atom centre — plus the vacuum, and the slab sits in the middle, with half the vacuum below and half above.
+- **Layers.** One layer is one repeat of the crystal's stacking period along the normal, and it can hold several atomic planes: in Cu₃Au (1 1 0), one repeat is a mixed Au–Cu plane and a pure Cu plane, so 4 layers are 8 atomic planes.
+- Indices with a common factor cut along the same plane: (2 2 0) gives the slab of (1 1 0), in a row named `slab_220_…`.
+- The structure must be periodic and ordered. A structure with fractional occupancies is refused (*Slabs need an ordered structure (Order Structure first, or run_ordering)*): build an ordered approximation with **Order Structure** first. A slab of more than 20,000 atoms is refused as well.
+
+The slab is built as ASE's `ase.build.surface` builds one, and it is the same cutter the MCP command `build_slab` uses. In the [functionality search](#basics/functionality-search), *make slab*, *surface slab*, *surface*, *cut slab*, *cleave* and *build slab* lead to **Cut Slab**, while *add vacuum* and the other vacuum phrases lead to **Apply Vacuum**.
 
 ## Order Structure
 
@@ -37,26 +54,22 @@ A structure with **fractional site occupancies** (a disordered alloy, a partiall
 
 Once one or more samples are built they are listed in the window (clicking one previews it in the 3D view), with these actions:
 
-- **Compare Energy** — computes a single-point energy for every built sample with the potential selected in the [Atomistic window](#backend/backend-modes) (NEP, PET-MAD or a model on an ASE server) and ranks them, lowest first. The line above the buttons names that potential (*Runs with **NEP** — NEP89 … Change it in the Atomistic window.*) and carries the potentials' accuracy warning: energy differences between decorations are small, often within the potential's error, so the low-energy candidates are worth checking against DFT. The samples are checked against the potential's atom limit (NEP 15,000, PET-MAD 1,000) before anything is computed (*Could not compute energies: … each ordered structure has …. Use a smaller supercell size, …*), and **Compare Energy** is greyed out while an MD run, a relaxation or a scan with a potential is going (see [The Atomistic Window](#backend/backend-modes)).
+- **Compare Energy** — computes a single-point energy for every built sample with the potential selected in the [Atomistic window](#backend/backend-modes) (NEP, PET-MAD or a model on an ASE server) and ranks them, lowest first. The line above the buttons names that potential (*Runs with **NEP** — NEP89 … Change it in the Atomistic window.*) and carries the potentials' accuracy warning: energy differences between decorations are small, often within the potential's error, so the low-energy candidates are worth checking against DFT. While the samples are being built or their energies computed, the section's buttons are greyed out; a calculation that fails says so in the status line (*Could not compute energies: …*).
 - **Use Shown** — keeps whichever sample is currently previewed as the new structure.
 - **Keep All** — turns every built sample into one frame of a new trajectory row (best-first if energies were computed), handy for scanning configurations.
 - **Discard** — drops everything built so far without creating a row.
 
 > **Note:** This is a first-neighbour-shell ordering, **not** a special quasirandom structure (SQS): it does not optimise multi-shell cluster correlations the way ATAT `mcsqs`/icet do. It is well suited to a quick ordered cell to relax or visualise; for rigorous alloy thermodynamics, an SQS from a dedicated tool is the better starting point.
 
-## Lattice Transformation
-
-A general 3×4 augmented transformation matrix: the left 3×3 block linearly transforms the lattice vectors, and the rightmost column is a fractional-coordinate shift applied to every atom. **Apply** runs the transformation; **Reset** restores the original lattice and atom positions and resets the matrix back to identity/zero.
-
-<img src="cell_supercell_panel.png" alt="The Cell & Supercell window: Show Periodic Images, Supercell, Active Cell Boundary, Vacuum, Order Structure with the line naming the potential and the accuracy warning above Compare Energy, and Lattice Transformation" width="392">
+<img src="cell_supercell_panel.png" alt="The Cell & Supercell window from top to bottom: Show Periodic Images, Supercell, Active Cell Boundary, Lattice Transformation, Vacuum, Cut Slab (h k l) with h, k, l, Layers 4, Vacuum 15 and Cut Slab, and Order Structure with the line naming the potential and the accuracy warning above Compare Energy" width="380">
 
 ## How to use it
 
 1. Open the **Cell & Supercell** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> X</kbd>, or from the left dock).
 2. Toggle **Show Periodic Images** to complete the cell visually, or widen the **Active Cell Boundary** to look at the structure (and its fields and arrows) across several cells without changing it.
-3. Enter supercell multipliers and click **Apply** to tile the structure (or type the factors, e.g. `222`, into the functionality search), or add vacuum along an axis and click **Apply Vacuum**.
+3. Enter supercell multipliers and click **Apply** to tile the structure (or type the factors, e.g. `222`, into the functionality search), add vacuum along an axis and click **Apply Vacuum**, or cut a surface slab along (h k l) with **Cut Slab**.
 4. For a fractionally-occupied structure, use **Order Structure** to build an ordered approximation before running MD/relaxation or drawing polyhedra.
-5. Use **Lattice Transformation** for an arbitrary matrix + shift.
+5. Use **Lattice Transformation** to reshape the cell, atoms included, with an arbitrary matrix and an origin shift.
 
 > **Note:** Supercell, vacuum and lattice transformations edit the structure in place — a `.vasp`/`.crysviz` download keeps the result (see [Export & Share Links](#sharing-export/export-share)). The Active Cell Boundary is display-only.
 
@@ -80,3 +93,22 @@ Sample file: <a href="samples/C3N4.vasp" download>C3N4.vasp</a>.
    <img src="wt_supercell_3.png" alt="The Parameters box of the Files window, its header marked 4, with the lattice vectors of the supercell: a = 15.7179 Å, b = 18.2442 Å, c = 4.8324 Å, V = 1385.7397 Å³" width="396">
 
 The supercell replaces the structure in the scene. Click **Reset** in the Supercell section to go back to the 28-atom cell, or download the file to keep the supercell (see [Export & Share Links](#sharing-export/export-share)). The same supercell can be built without opening the window: press <kbd>Ctrl <span class="key-sep">+</span> F</kbd>, type `222` and press <kbd>Enter</kbd>; `111` goes back. To look at several cells *without* changing the structure, widen the **Active Cell Boundary** instead: it is a display setting, and the atom count stays the same.
+
+## Walkthrough: cut a (1 1 0) slab of Cu₃Au
+
+A slab is the usual model of a surface: a few atomic layers of the crystal, cut along a lattice plane, with empty space above and below so that the periodic copies of the slab do not touch. Cu₃Au (L1₂: Au on the corners of a cubic cell, Cu on the face centres, *a* = 3.708 Å) shows how a cut can expose different planes.
+
+Sample file: <a href="samples/Cu3Au.vasp" download>Cu3Au.vasp</a>.
+
+1. Load the file and open the **Cell & Supercell** window (<kbd>Shift <span class="key-sep">+</span> Alt <span class="key-sep">+</span> X</kbd>). In **Cut Slab (h k l)**, type `1`, `1` and `0` into **h**, **k** and **l** ①, leave **Layers** ② at 4 and **Vacuum (Å)** ③ at 15, and click **Cut Slab** ④. The line below reads *Cut (1 1 0): 16 atoms, 9.18 Å thick, as the new row slab_110_Cu3Au.vasp.*: four repeats of the 4-atom stacking period.
+
+   <img src="wt_slab_1.png" alt="The Cut Slab (h k l) section: its hint text, h 1, k 1, l 0 marked 1, Layers 4 marked 2, Vacuum (Å) 15 marked 3, Cut Slab marked 4, and the line Cut (1 1 0): 16 atoms, 9.18 Å thick, as the new row slab_110_Cu3Au.vasp." width="366">
+
+2. The new row `slab_110_Cu3Au.vasp` is selected and the formula box reads *Au₄Cu₁₂ (16 Atoms)*; `Cu3Au.vasp` is unchanged. Files ▸ **Parameters** gives the new cell: *a* = 5.2441 Å (*a*√2 of the cubic cell) and *b* = 3.7081 Å in the surface, and *c* = 24.1771 Å along the normal — the 9.18 Å of slab plus 15 Å of vacuum.
+3. To see the slab edge on, press <kbd>Shift <span class="key-sep">+</span> B</kbd> to look along *b*. The surface normal *c* then points to the right; to stand it up, long-press **b** in the View window, type `90` into the **step** field and click the **▼** under **b** (see [Camera & Navigation](#visual/camera-navigation)). In **Active Cell Boundary**, set the range of **a** to −1 … 2 to show three cells side by side, and long-press **Reset** ▸ **Recenter and fit**.
+
+   The slab is eight atomic planes thick, alternately a mixed plane of Au and Cu and a plane of Cu only, so its two faces differ: a mixed plane at the bottom, a Cu plane at the top. The cell outline reaches 7.5 Å above and below the slab — the vacuum, which keeps the slab apart from its periodic copies along *c*.
+
+   <img src="wt_slab_2.png" alt="The (1 1 0) slab of Cu3Au seen along b with c up, three cells wide: eight atomic planes, alternately Au and Cu mixed and Cu only, inside a tall cell outline that extends well above and below the slab" width="512">
+
+A slab cut from a crystal still has the atoms at their bulk positions; relaxing it in the [Atomistic window](#backend/relaxation-md) lets the surface planes move.

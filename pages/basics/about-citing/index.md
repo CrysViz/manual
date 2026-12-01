@@ -11,42 +11,37 @@ CrysViz is developed at Linköping University, Sweden, by **[Florian Trybel](htt
 
 If CrysViz contributed to published work, please cite it. This helps us keep developing it.
 
-> **Note:** A paper describing CrysViz is in preparation, and the releases are being archived on Zenodo to give each version a DOI. The entries below will be completed once both are available; until then, please cite the software with its version and URL.
-
-### The paper
-
-> F. Trybel, A. S. Parackal, O. Bulancea-Lindvall, H. R. A. ten Eikelder, and R. Armiento, *[Title to be announced]*, [Journal] **[Volume]**, [Pages] ([Year]). DOI: [paper DOI — to be added]
+> A. S. Parackal, O. Bulancea-Lindvall, H. R. A. ten Eikelder, R. Armiento, and F. Trybel, *CrysViz: A Portable, Browser-Based Tool for Crystal Structure Visualisation and Analysis*, arXiv:2611.41613 (2026). [https://arxiv.org/abs/2611.41613](https://arxiv.org/abs/2611.41613)
 
 ```bibtex
-@article{crysviz_paper,
-  author  = {Trybel, Florian and Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
-             ten Eikelder, Henricus R. A. and Armiento, Rickard},
-  title   = {[Title to be announced]},
-  journal = {[Journal]},
-  volume  = {[Volume]},
-  pages   = {[Pages]},
-  year    = {[Year]},
-  doi     = {[paper DOI]}
+@misc{crysviz_arxiv,
+  author        = {Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
+                   ten Eikelder, Henricus R. A. and Armiento, Rickard and Trybel, Florian},
+  title         = {{CrysViz}: A Portable, Browser-Based Tool for Crystal Structure
+                   Visualisation and Analysis},
+  year          = {2026},
+  eprint        = {2611.41613},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.41613}
 }
 ```
 
-### The software
+To cite the software itself, with the version used:
 
-> F. Trybel, A. S. Parackal, O. Bulancea-Lindvall, H. R. A. ten Eikelder, and R. Armiento, *CrysViz — Crystal Structure Visualisation & Analysis*, version [0.11] (2026). https://crysviz.org, DOI: [Zenodo DOI — to be added]
+> A. S. Parackal, O. Bulancea-Lindvall, H. R. A. ten Eikelder, R. Armiento, and F. Trybel, *CrysViz — Crystal Structure Visualisation & Analysis*, version 0.11 (2026). [https://crysviz.org](https://crysviz.org)
 
 ```bibtex
 @software{crysviz_software,
-  author  = {Trybel, Florian and Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
-             ten Eikelder, Henricus R. A. and Armiento, Rickard},
+  author  = {Parackal, Abhijith S. and Bulancea-Lindvall, Oscar and
+             ten Eikelder, Henricus R. A. and Armiento, Rickard and Trybel, Florian},
   title   = {CrysViz -- Crystal Structure Visualisation \& Analysis},
-  version = {[0.11]},
+  version = {0.11},
   year    = {2026},
-  url     = {https://crysviz.org},
-  doi     = {[Zenodo DOI]}
+  url     = {https://crysviz.org}
 }
 ```
 
-Please give the version used. If the work relies on a specific component — the NEP89 or PET-MAD potentials, the Moyo symmetry library, or the scientific colour maps — please cite those as well (see the credits below).
+If the work relies on a specific component — the NEP89 or PET-MAD potentials, the Moyo symmetry library, or the scientific colour maps — please cite those as well (see the credits below).
 
 ## Licence
 

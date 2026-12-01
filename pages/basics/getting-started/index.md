@@ -8,7 +8,7 @@ The orange outlines in the pictures show where to click, and their numbers match
 
 CrysViz opens with an example structure already loaded, so exploring can start right away. To load another structure:
 
-1. Click **📁 Upload** ① in the [Files window](#loading-structures/files-window) at the top left and choose a file — a `POSCAR`, `CIF`, `OUTCAR`, Quantum ESPRESSO output, … Or simply drag the file onto the 3D view.
+1. Click **Open** ① in the [Files window](#loading-structures/files-window) at the top left and choose a file — a `POSCAR`, `CIF`, `OUTCAR`, Quantum ESPRESSO output, … Or simply drag the file onto the 3D view.
 2. The file appears as a new row ② in the Files window — here below *oP28-C3N4*, the example CrysViz opened with — and is drawn in the scene. The highlighted row is the structure on screen; click another row to switch. **Traj.** counts the frames in the file: 1 for a single structure, more for a relaxation or MD run, which can then be played back.
 
 <img src="gs_1_load.png" alt="The Files window: the Upload button marked 1, and the new C3N4.vasp row marked 2 below the oP28-C3N4 row" width="394">
